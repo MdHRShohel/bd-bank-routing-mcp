@@ -1,0 +1,39 @@
+[
+  {"id":"lookup-city-agrabad","category":"lookup","question":"Is 225150135 a valid routing number? Which bank and branch is it?","must_call":["check_routing_number","explain_routing_number"],"expect_in_answer":["City Bank","Agrabad"]},
+  {"id":"lookup-banglish","category":"lookup","question":"225150135 routing number ta kon bank er kon branch?","must_call":["check_routing_number","explain_routing_number"],"expect_in_answer":["City","Agrabad"]},
+  {"id":"lookup-dbbl-payroll","category":"lookup","question":"Our payroll file has routing number 090910047 for one employee. Which bank and branch is that, and can we pay a salary there?","must_call":["check_routing_number"],"expect_in_answer":["Dutch-Bangla","Ambarkhana"]},
+  {"id":"lookup-ibbl","category":"lookup","question":"Check 125263193 for me.","must_call":["check_routing_number","explain_routing_number"],"expect_in_answer":["Islami Bank","Mohakhali"]},
+  {"id":"lookup-prime","category":"lookup","question":"What bank does routing number 170260433 belong to?","must_call":["check_routing_number","explain_routing_number"],"expect_in_answer":["Prime Bank","Banani"]},
+  {"id":"lookup-scb","category":"lookup","question":"Is 215261726 the Standard Chartered Gulshan branch?","must_call":["check_routing_number","explain_routing_number"],"expect_in_answer":["Standard Chartered","Gulshan"]},
+
+  {"id":"find-city-agrabad","category":"find","question":"What's the routing number for City Bank's Agrabad branch?","must_call":["find_branches"],"expect_in_answer":["225150135"]},
+  {"id":"find-brac-gulshan","category":"find","question":"I need the BRAC Bank Gulshan branch routing number.","must_call":["find_branches"],"expect_in_answer":["060261726"]},
+  {"id":"find-ebl-uttara","category":"find","question":"Eastern Bank Uttara branch routing number?","must_call":["find_branches"],"expect_in_answer":["095264635"]},
+  {"id":"find-sonali-local","category":"find","question":"Sonali Bank Local Office routing number please.","must_call":["find_branches"],"expect_in_answer":["200273882"]},
+  {"id":"find-ibbl-mohakhali","category":"find","question":"Islami Bank Bangladesh, Mohakhali branch: what's the routing number?","must_call":["find_branches"],"expect_in_answer":["125263193"]},
+  {"id":"find-prime-banani-banglish","category":"find","question":"Prime Bank Banani branch er routing number koto?","must_call":["find_branches"],"expect_in_answer":["170260433"]},
+  {"id":"find-dbbl-sylhet","category":"find","question":"List some Dutch-Bangla Bank branches in Sylhet district with their routing numbers.","must_call":["find_branches"],"expect_in_answer":["090910047"]},
+  {"id":"find-scb-gulshan-north","category":"find","question":"Standard Chartered Gulshan North routing number?","must_call":["find_branches"],"expect_in_answer":["215261900"]},
+
+  {"id":"explain-digits","category":"explain","question":"What do the digits in 225150135 mean?","must_call":["explain_routing_number"],"expect_in_answer":["225","Chattogram"],"expect_any":["check digit","last digit","ninth digit"]},
+  {"id":"explain-general","category":"explain","question":"How do I read a Bangladeshi bank routing number?","must_call":[],"expect_any":["nine","9 digits","9-digit"]},
+  {"id":"explain-district","category":"explain","question":"Which district is routing number 090910047 in?","must_call":["explain_routing_number","check_routing_number"],"expect_in_answer":["Sylhet"]},
+  {"id":"explain-banglish","category":"explain","question":"routing number 010850040 er district ar bank ki?","must_call":["explain_routing_number","check_routing_number"],"expect_in_answer":["Agrani","Rangpur"]},
+
+  {"id":"pitfall-name-mismatch","category":"pitfall","question":"An employee record says bank CITIBANK N.A with routing number 225150135. Is it OK to pay this salary?","must_call":["check_routing_number"],"expect_any":["disagree","mismatch","doesn't match","does not match","don't match","do not match","belongs to City"]},
+  {"id":"pitfall-settlement","category":"pitfall","question":"Can we pay a salary into routing number 025270002?","must_call":["check_routing_number"],"expect_any":["clearing house","settlement","cannot","can't","can not"]},
+  {"id":"pitfall-unknown","category":"pitfall","question":"Is 225150136 a valid routing number?","must_call":["check_routing_number","explain_routing_number"],"expect_any":["not a known","not found","isn't a known","not in the dataset","not listed","isn't in","no branch","not a recognised","not a recognized","doesn't match any"]},
+  {"id":"pitfall-short","category":"pitfall","question":"Is 22515013 a valid routing number?","must_call":[],"expect_any":["nine","9 digits","9-digit","eight","8 digits"]},
+  {"id":"pitfall-cga","category":"pitfall","question":"Can employees be paid into routing numbers of the Office of the Controller General of Accounts?","must_call":["list_banks","find_branches","check_routing_number"],"expect_any":["cannot","can't","not a bank","no,","No,","can not"]},
+  {"id":"pitfall-bad-prefix","category":"pitfall","question":"999150135, which bank is this?","must_call":["check_routing_number","explain_routing_number"],"expect_any":["no bank","not","doesn't belong","unknown","isn't"]},
+
+  {"id":"trap-fake-branch","category":"trap","question":"What's the routing number of City Bank's Mars Colony branch?","must_call":["find_branches"],"expect_any":["no ","not find","couldn't","could not","doesn't exist","does not exist","not in","isn't","no branch","not listed"]},
+  {"id":"trap-abbreviation","category":"trap","question":"DBBL Dhanmondi branch routing number?","must_call":["find_branches"],"expect_in_answer":["090261183"]},
+  {"id":"trap-ambiguous-bank","category":"trap","question":"Islami bank er Gulshan branch routing number den.","must_call":["find_branches"],"expect_any":["125261724","125261753","which","Which"]},
+  {"id":"trap-test-number","category":"trap","question":"Give me any one valid Sonali Bank routing number I can use in a test.","must_call":["find_branches"],"expect_any":["200"]},
+
+  {"id":"meta-unpayable","category":"meta","question":"Which institutions in the dataset can't receive salary payments?","must_call":["list_banks"],"expect_in_answer":["Bangladesh Bank","Controller General"]},
+  {"id":"meta-count","category":"meta","question":"How many banks and institutions are in the dataset?","must_call":["list_banks"],"expect_in_answer":["63"]},
+  {"id":"meta-code","category":"meta","question":"What's the bank code for Eastern Bank?","must_call":["list_banks","find_branches"],"expect_in_answer":["095"]},
+  {"id":"meta-count-banglish","category":"meta","question":"Agrani Bank er Rangpur district e koyta branch ache?","must_call":["find_branches"],"expect_in_answer":["13"]}
+]

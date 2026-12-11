@@ -1,0 +1,51 @@
+{
+  "name": "bd-bank-routing-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for Bangladeshi bank routing numbers: look up, validate and explain BEFTN routing numbers from a sourced dataset, with an eval suite",
+  "type": "module",
+  "bin": {
+    "bd-bank-routing-mcp": "dist/server.js"
+  },
+  "main": "dist/server.js",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.evals.json --noEmit",
+    "eval": "npm run build && tsx evals/run.ts"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "bangladesh",
+    "bank",
+    "routing-number",
+    "beftn",
+    "evals"
+  ],
+  "author": {
+    "name": "Md. Habibur Rahman Shohel",
+    "url": "https://shohel.bro.bd"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "bd-bank-routing": "^0.1.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
