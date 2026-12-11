@@ -1,6 +1,7 @@
 # bd-bank-routing-mcp
 
 [![npm](https://img.shields.io/npm/v/bd-bank-routing-mcp)](https://www.npmjs.com/package/bd-bank-routing-mcp)
+[![bd-bank-routing-mcp MCP server](https://glama.ai/mcp/servers/MdHRShohel/bd-bank-routing-mcp/badges/score.svg)](https://glama.ai/mcp/servers/MdHRShohel/bd-bank-routing-mcp)
 
 An [MCP](https://modelcontextprotocol.io) server that lets an AI assistant look up, check and explain Bangladeshi bank routing numbers (BEFTN), from the sourced dataset in [bd-bank-routing](https://github.com/MdHRShohel/bd-bank-routing): 63 banks and institutions, 11,426 branches.
 
@@ -16,6 +17,10 @@ All four are read-only.
 | `explain_routing_number` | Splits the nine digits into bank code (1–3), district (4–5), branch (6–8) and check digit (9). |
 | `find_branches` | A bank's branches, by name or three-digit code, narrowed by district and branch name, with routing numbers. Says so when nothing matches, and lists the candidates when a name matches several banks. |
 | `list_banks` | Every bank with its code, branch count and whether it can receive a salary. |
+
+## Try it on Glama
+
+The server is listed on [Glama](https://glama.ai/mcp/servers/MdHRShohel/bd-bank-routing-mcp). There you can browse its tools, check its quality score, and test it online with the [MCP Inspector](https://glama.ai/mcp/inspector) before installing anything.
 
 ## Use it
 
