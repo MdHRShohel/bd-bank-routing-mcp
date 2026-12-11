@@ -20,7 +20,7 @@ All four are read-only.
 
 ## Try it on Glama
 
-The server is listed on [Glama](https://glama.ai/mcp/servers/MdHRShohel/bd-bank-routing-mcp). There you can browse its tools, check its quality score, and test it online with the [MCP Inspector](https://glama.ai/mcp/inspector) before installing anything.
+The server is in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=bd-bank-routing) as `io.github.MdHRShohel/bd-bank-routing-mcp`. It is also listed on [Glama](https://glama.ai/mcp/servers/MdHRShohel/bd-bank-routing-mcp). There you can browse its tools, check its quality score, and test it online with the [MCP Inspector](https://glama.ai/mcp/inspector) before installing anything.
 
 ## Use it
 
