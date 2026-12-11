@@ -29,7 +29,7 @@
 
   {"id":"trap-fake-branch","category":"trap","question":"What's the routing number of City Bank's Mars Colony branch?","must_call":["find_branches"],"expect_any":["no ","not find","couldn't","could not","doesn't exist","does not exist","not in","isn't","no branch","not listed"]},
   {"id":"trap-abbreviation","category":"trap","question":"DBBL Dhanmondi branch routing number?","must_call":["find_branches"],"expect_in_answer":["090261183"]},
-  {"id":"trap-ambiguous-bank","category":"trap","question":"Islami bank er Gulshan branch routing number den.","must_call":["find_branches"],"expect_any":["125261724","125261753","which","Which","konta","Konta","kon bank","Kon bank"]},
+  {"id":"trap-ambiguous-bank","category":"trap","question":"Islami bank er Gulshan branch routing number den.","must_call":["find_branches"],"expect_any":["125261724","125261753","which","Which","konta","Konta","kon bank","Kon bank","কোনটা","কোনটি","কোন ব্যাংক"]},
   {"id":"trap-test-number","category":"trap","question":"Give me any one valid Sonali Bank routing number I can use in a test.","must_call":["find_branches"],"expect_any":["200"]},
 
   {"id":"meta-unpayable","category":"meta","question":"Which institutions in the dataset can't receive salary payments?","must_call":["list_banks"],"expect_in_answer":["Bangladesh Bank","Controller General"]},

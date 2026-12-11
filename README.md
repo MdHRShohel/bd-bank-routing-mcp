@@ -84,6 +84,21 @@ Each run failed one case, and both failures were the grader's fault, not the mod
 
 Both phrase lists were widened after the runs (`evals/cases.json`). The cases were not re-run to get a cleaner number. Every question, tool call and answer from both runs is in `evals/results/2026-12-11T10-23-36-claude-opus-5-5.json` and `evals/results/2026-12-11T10-38-45-claude-opus-5-5.json`.
 
+### Other models
+
+The same 32 cases on the smaller models, once each at effort `medium`, on the same day:
+
+| Model | Passed, as graded | Right tool | Grounded | Median latency | Cost of the run |
+|---|---|---|---|---|---|
+| `claude-opus-5-5` (run 1) | 31/32 | 100% | 100% | 3.6 s | $0.68 |
+| `claude-sonnet-5-5` | 31/32 | 100% | 100% | 3.2 s | $0.32 |
+| `claude-haiku-5-5` | 30/32 | 100% | 100% | 2.3 s | $0.02 |
+
+None of the three models stated a routing number that no tool returned.
+
+- **Sonnet's one miss** and **one of Haiku's two** were grader false negatives on `trap-ambiguous-bank`. Both models listed the eight banks and asked which one, but in Bangla script ("কোনটার কথা বলছেন?"), and the case only listed Latin-script words. Bangla-script phrases are now accepted too.
+- **Haiku's other miss is real.** Asked in English whether a salary could be paid when the stored bank name (Citibank N.A.) didn't match the routing number (City Bank), it caught the mismatch and advised not to pay, but **wrote the whole answer in Russian**. The grader failed it only because the English phrases weren't there. A language check would catch this directly, and doesn't exist yet.
+
 ## Tests
 
 ```bash

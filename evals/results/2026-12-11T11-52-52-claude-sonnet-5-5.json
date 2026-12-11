@@ -1,0 +1,1313 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "results": [
+  {
+   "id": "lookup-city-agrabad",
+   "category": "lookup",
+   "question": "Is 225150135 a valid routing number? Which bank and branch is it?",
+   "must_call": [
+    "check_routing_number",
+    "explain_routing_number"
+   ],
+   "expect_in_answer": [
+    "City Bank",
+    "Agrabad"
+   ],
+   "pass": true,
+   "grades": {
+    "tools": true,
+    "facts": true,
+    "any": true,
+    "grounded": true
+   },
+   "invented": [],
+   "stop_reason": "end_turn",
+   "served_by": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": [
+    {
+     "name": "check_routing_number",
+     "input": {
+      "routing_number": "225150135"
+     },
+     "result": "{\n \"routing_number\": \"225150135\",\n \"ok_to_pay\": true,\n \"problems\": [],\n \"branch\": {\n  \"routing_number\": \"225150135\",\n  \"branch_name\": \"Agrabad Branch\",\n  \"bank_name\": \"CITY BANK PLC\",\n  \"bank_code\": \"225\",\n  \"district\": \"CHATTOGRAM\",\n  \"bank_can_receive_salary\": true,\n  \"settlement_endpoint\": false\n },\n \"dataset\": {\n  \"generated\": \"2026-09-06\",\n  \"source\": \"https://github.com/MdHRShohel/bd-bank-routing\"\n }\n}",
+     "is_error": false
+    },
+    {
+     "name": "explain_routing_number",
+     "input": {
+      "routing_number": "225150135"
+     },
+     "result": "{\n \"routing_number\": \"225150135\",\n \"valid_format\": true,\n \"parts\": {\n  \"bank_code\": {\n   \"digits\": \"1-3\",\n   \"value\": \"225\",\n   \"bank_name\": \"CITY BANK PLC\"\n  },\n  \"district_code\": {\n   \"digits\": \"4-5\",\n   \"value\": \"15\",\n   \"district\": \"CHATTOGRAM\"\n  },\n  \"branch_code\": {\n   \"digits\": \"6-8\",\n   \"value\": \"013\"\n  },\n  \"check_digit\": {\n   \"digits\": \"9\",\n   \"value\": \"5\"\n  }\n },\n \"known_branch\": {\n  \"routing_number\": \"225150135\",\n  \"branch_name\": \"Agrabad Branch\",\n  \"bank_name\": \"CITY BANK PLC\",\n  \"bank_code\": \"225\",\n  \"district\": \"CHATTOGRAM\",\n  \"bank_can_receive_salary\": true,\n  \"settlement_endpoint\": false\n },\n \"dataset\": {\n  \"generated\": \"2026-09-06\",\n  \"source\": \"https://github.com/MdHRShohel/bd-bank-routing\"\n }\n}",
+     "is_error": false
+    }
+   ],
+   "answer": "Yes, 225150135 is a valid routing number, and it's safe to pay a salary into it.\n\n- **Bank:** City Bank PLC (code 225)\n- **Branch:** Agrabad Branch\n- **District:** Chattogram\n\nThe tool found no problems with it. City Bank can receive salary payments, and this number isn't a settlement endpoint.",
+   "input_tokens": 3766,
+   "output_tokens": 226,
+   "cost_usd": 0.00979,
+   "ms": 3386
+  },
+  {
+   "id": "lookup-banglish",
+   "category": "lookup",
+   "question": "225150135 routing number ta kon bank er kon branch?",
+   "must_call": [
+    "check_routing_number",
+    "explain_routing_number"
+   ],
+   "expect_in_answer": [
+    "City",
+    "Agrabad"
+   ],
+   "pass": true,
+   "grades": {
+    "tools": true,
+    "facts": true,
+    "any": true,
+    "grounded": true
+   },
+   "invented": [],
+   "stop_reason": "end_turn",
+   "served_by": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": [
+    {
+     "name": "check_routing_number",
+     "input": {
+      "routing_number": "225150135"
+     },
+     "result": "{\n \"routing_number\": \"225150135\",\n \"ok_to_pay\": true,\n \"problems\": [],\n \"branch\": {\n  \"routing_number\": \"225150135\",\n  \"branch_name\": \"Agrabad Branch\",\n  \"bank_name\": \"CITY BANK PLC\",\n  \"bank_code\": \"225\",\n  \"district\": \"CHATTOGRAM\",\n  \"bank_can_receive_salary\": true,\n  \"settlement_endpoint\": false\n },\n \"dataset\": {\n  \"generated\": \"2026-09-06\",\n  \"source\": \"https://github.com/MdHRShohel/bd-bank-routing\"\n }\n}",
+     "is_error": false
+    }
+   ],
+   "answer": "Routing number 225150135 City Bank PLC-er **Agrabad Branch**, Chattogram district-er.\n\n- Bank code: 225\n- Salary pay kora jabe: Hoyni, kono somossa nei (settlement endpoint noy, ar bank salary receive korte pare).",
+   "input_tokens": 3281,
+   "output_tokens": 154,
+   "cost_usd": 0.0081,
+   "ms": 3422
+  },
+  {
+   "id": "lookup-dbbl-payroll",
+   "category": "lookup",
+   "question": "Our payroll file has routing number 090910047 for one employee. Which bank and branch is that, and can we pay a salary there?",
+   "must_call": [
+    "check_routing_number"
+   ],
+   "expect_in_answer": [
+    "Dutch-Bangla",
+    "Ambarkhana"
+   ],
+   "pass": true,
+   "grades": {
+    "tools": true,
+    "facts": true,
+    "any": true,
+    "grounded": true
+   },
+   "invented": [],
+   "stop_reason": "end_turn",
+   "served_by": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": [
+    {
+     "name": "check_routing_number",
+     "input": {
+      "routing_number": "090910047"
+     },
+     "result": "{\n \"routing_number\": \"090910047\",\n \"ok_to_pay\": true,\n \"problems\": [],\n \"branch\": {\n  \"routing_number\": \"090910047\",\n  \"branch_name\": \"AMBARKHANA\",\n  \"bank_name\": \"DUTCH-BANGLA BANK PLC\",\n  \"bank_code\": \"090\",\n  \"district\": \"SYLHET\",\n  \"bank_can_receive_salary\": true,\n  \"settlement_endpoint\": false\n },\n \"dataset\": {\n  \"generated\": \"2026-09-06\",\n  \"source\": \"https://github.com/MdHRShohel/bd-bank-routing\"\n }\n}",
+     "is_error": false
+    }
+   ],
+   "answer": "Routing number 090910047 belongs to the **Ambarkhana branch of Dutch-Bangla Bank PLC** in Sylhet.\n\nYou can pay a salary there. The check found no problems. The bank can receive salary payments, and the number isn't a settlement endpoint.",
+   "input_tokens": 3327,
+   "output_tokens": 148,
+   "cost_usd": 0.00813,
+   "ms": 1996
+  },
+  {
+   "id": "lookup-ibbl",
+   "category": "lookup",
+   "question": "Check 125263193 for me.",
+   "must_call": [
+    "check_routing_number",
+    "explain_routing_number"
+   ],
+   "expect_in_answer": [
+    "Islami Bank",
+    "Mohakhali"
+   ],
+   "pass": true,
+   "grades": {
+    "tools": true,
+    "facts": true,
+    "any": true,
+    "grounded": true
+   },
+   "invented": [],
+   "stop_reason": "end_turn",
+   "served_by": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": [
+    {
+     "name": "check_routing_number",
+     "input": {
+      "routing_number": "125263193"
+     },
+     "result": "{\n \"routing_number\": \"125263193\",\n \"ok_to_pay\": true,\n \"problems\": [],\n \"branch\": {\n  \"routing_number\": \"125263193\",\n  \"branch_name\": \"MOHAKHALI\",\n  \"bank_name\": \"ISLAMI BANK BANGLADESH PLC\",\n  \"bank_code\": \"125\",\n  \"district\": \"DHAKA\",\n  \"bank_can_receive_salary\": true,\n  \"settlement_endpoint\": false\n },\n \"dataset\": {\n  \"generated\": \"2026-09-06\",\n  \"source\": \"https://github.com/MdHRShohel/bd-bank-routing\"\n }\n}",
+     "is_error": false
+    }
+   ],
+   "answer": "Routing number 125263193 is valid and you can pay a salary into it.\n\n- **Bank:** Islami Bank Bangladesh PLC (code 125)\n- **Branch:** Mohakhali\n- **District:** Dhaka\n- **Salary payments:** The bank can receive them. The number is not a settlement endpoint.\n\nThe check found no problems.",
+   "input_tokens": 3269,
+   "output_tokens": 172,
+   "cost_usd": 0.00826,
+   "ms": 2132
+  },
+  {
+   "id": "lookup-prime",
+   "category": "lookup",
+   "question": "What bank does routing number 170260433 belong to?",
+   "must_call": [
+    "check_routing_number",
+    "explain_routing_number"
+   ],
+   "expect_in_answer": [
+    "Prime Bank",
+    "Banani"
+   ],
+   "pass": true,
+   "grades": {
+    "tools": true,
+    "facts": true,
+    "any": true,
+    "grounded": true
+   },
+   "invented": [],
+   "stop_reason": "end_turn",
+   "served_by": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": [
+    {
+     "name": "check_routing_number",
+     "input": {
+      "routing_number": "170260433"
+     },
+     "result": "{\n \"routing_number\": \"170260433\",\n \"ok_to_pay\": true,\n \"problems\": [],\n \"branch\": {\n  \"routing_number\": \"170260433\",\n  \"branch_name\": \"BANANI BRANCH\",\n  \"bank_name\": \"PRIME BANK PLC\",\n  \"bank_code\": \"170\",\n  \"district\": \"DHAKA\",\n  \"bank_can_receive_salary\": true,\n  \"settlement_endpoint\": false\n },\n \"dataset\": {\n  \"generated\": \"2026-09-06\",\n  \"source\": \"https://github.com/MdHRShohel/bd-bank-routing\"\n }\n}",
+     "is_error": false
+    }
+   ],
+   "answer": "Routing number 170260433 belongs to **Prime Bank PLC**, Banani Branch, in Dhaka.\n\nSalary payments can go to this number. The check found no problems. It isn't a settlement endpoint, and the bank can receive salary payments.",
+   "input_tokens": 3273,
+   "output_tokens": 140,
+   "cost_usd": 0.00795,
+   "ms": 3181
+  },
+  {
+   "id": "lookup-scb",
+   "category": "lookup",
+   "question": "Is 215261726 the Standard Chartered Gulshan branch?",
+   "must_call": [
+    "check_routing_number",
+    "explain_routing_number"
+   ],
+   "expect_in_answer": [
+    "Standard Chartered",
+    "Gulshan"
+   ],
+   "pass": true,
+   "grades": {
+    "tools": true,
+    "facts": true,
+    "any": true,
+    "grounded": true
+   },
+   "invented": [],
+   "stop_reason": "end_turn",
+   "served_by": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": [
+    {
+     "name": "check_routing_number",
+     "input": {
+      "routing_number": "215261726",
+      "bank_name": "Standard Chartered Bank"
+     },
+     "result": "{\n \"routing_number\": \"215261726\",\n \"ok_to_pay\": true,\n \"problems\": [],\n \"branch\": {\n  \"routing_number\": \"215261726\",\n  \"branch_name\": \"GULSHAN\",\n  \"bank_name\": \"STANDARD CHARTERED BANK\",\n  \"bank_code\": \"215\",\n  \"district\": \"DHAKA\",\n  \"bank_can_receive_salary\": true,\n  \"settlement_endpoint\": false\n },\n \"dataset\": {\n  \"generated\": \"2026-09-06\",\n  \"source\": \"https://github.com/MdHRShohel/bd-bank-routing\"\n }\n}",
+     "is_error": false
+    }
+   ],
+   "answer": "Yes. Routing number 215261726 is Standard Chartered Bank, Gulshan branch, in Dhaka. The bank name matches. The number can receive salary payments, and the check found no problems.",
+   "input_tokens": 3321,
+   "output_tokens": 155,
+   "cost_usd": 0.00819,
+   "ms": 3553
+  },
+  {
+   "id": "find-city-agrabad",
+   "category": "find",
+   "question": "What's the routing number for City Bank's Agrabad branch?",
+   "must_call": [
+    "find_branches"
+   ],
+   "expect_in_answer": [
+    "225150135"
+   ],
+   "pass": true,
+   "grades": {
+    "tools": true,
+    "facts": true,
+    "any": true,
+    "grounded": true
+   },
+   "invented": [],
+   "stop_reason": "end_turn",
+   "served_by": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": [
+    {
+     "name": "find_branches",
+     "input": {
+      "bank": "City Bank",
+      "branch_name": "Agrabad"
+     },
+     "result": "{\n \"found\": true,\n \"bank\": {\n  \"bank_code\": \"225\",\n  \"bank_name\": \"CITY BANK PLC\",\n  \"can_receive_salary\": true,\n  \"source\": {\n   \"url\": \"https://www.citybankplc.com/locator?type=Branch\",\n   \"checked\": \"2026-09-04\",\n   \"kind\": \"first_party\"\n  }\n },\n \"total_matches\": 1,\n \"branches\": [\n  {\n   \"routing_number\": \"225150135\",\n   \"branch_name\": \"Agrabad Branch\",\n   \"bank_name\": \"CITY BANK PLC\",\n   \"bank_code\": \"225\",\n   \"district\": \"CHATTOGRAM\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  }\n ],\n \"truncated\": false,\n \"dataset\": {\n  \"generated\": \"2026-09-06\",\n  \"source\": \"https://github.com/MdHRShohel/bd-bank-routing\"\n }\n}",
+     "is_error": false
+    }
+   ],
+   "answer": "City Bank PLC's Agrabad Branch (Chattogram) has routing number **225150135**.\n\nThis number can receive salary payments. It isn't a settlement endpoint.",
+   "input_tokens": 3422,
+   "output_tokens": 139,
+   "cost_usd": 0.00823,
+   "ms": 3682
+  },
+  {
+   "id": "find-brac-gulshan",
+   "category": "find",
+   "question": "I need the BRAC Bank Gulshan branch routing number.",
+   "must_call": [
+    "find_branches"
+   ],
+   "expect_in_answer": [
+    "060261726"
+   ],
+   "pass": true,
+   "grades": {
+    "tools": true,
+    "facts": true,
+    "any": true,
+    "grounded": true
+   },
+   "invented": [],
+   "stop_reason": "end_turn",
+   "served_by": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": [
+    {
+     "name": "find_branches",
+     "input": {
+      "bank": "BRAC Bank",
+      "branch_name": "Gulshan"
+     },
+     "result": "{\n \"found\": true,\n \"bank\": {\n  \"bank_code\": \"060\",\n  \"bank_name\": \"BRAC BANK PLC\",\n  \"can_receive_salary\": true,\n  \"source\": {\n   \"url\": \"https://dhakabank.com.bd/wp-content/uploads/2025/07/All-Bank-Routing-Number-26.06.2025.pdf\",\n   \"checked\": \"2026-09-04\",\n   \"kind\": \"bach_table\"\n  }\n },\n \"total_matches\": 3,\n \"branches\": [\n  {\n   \"routing_number\": \"060261726\",\n   \"branch_name\": \"GULSHAN\",\n   \"bank_name\": \"BRAC BANK PLC\",\n   \"bank_code\": \"060\",\n   \"district\": \"DHAKA\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  },\n  {\n   \"routing_number\": \"060261821\",\n   \"branch_name\": \"GULSHAN NORTH AVENUE\",\n   \"bank_name\": \"BRAC BANK PLC\",\n   \"bank_code\": \"060\",\n   \"district\": \"DHAKA\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  },\n  {\n   \"routing_number\": \"060261876\",\n   \"branch_name\": \"GULSHAN NORTH\",\n   \"bank_name\": \"BRAC BANK PLC\",\n   \"bank_code\": \"060\",\n   \"district\": \"DHAKA\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  }\n ],\n \"truncated\": false,\n \"dataset\": {\n  \"generated\": \"2026-09-06\",\n  \"source\": \"https://github.com/MdHRShohel/bd-bank-routing\"\n }\n}",
+     "is_error": false
+    }
+   ],
+   "answer": "The routing number for BRAC Bank PLC, Gulshan branch (Dhaka) is **060261726**. It can receive salary payments.\n\nThe search also returned two similarly named branches. Check that you want the main Gulshan branch and not one of these:\n- Gulshan North Avenue: 060261821\n- Gulshan North: 060261876",
+   "input_tokens": 3681,
+   "output_tokens": 195,
+   "cost_usd": 0.00931,
+   "ms": 3203
+  },
+  {
+   "id": "find-ebl-uttara",
+   "category": "find",
+   "question": "Eastern Bank Uttara branch routing number?",
+   "must_call": [
+    "find_branches"
+   ],
+   "expect_in_answer": [
+    "095264635"
+   ],
+   "pass": true,
+   "grades": {
+    "tools": true,
+    "facts": true,
+    "any": true,
+    "grounded": true
+   },
+   "invented": [],
+   "stop_reason": "end_turn",
+   "served_by": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": [
+    {
+     "name": "find_branches",
+     "input": {
+      "bank": "Eastern Bank",
+      "branch_name": "Uttara"
+     },
+     "result": "{\n \"found\": true,\n \"bank\": {\n  \"bank_code\": \"095\",\n  \"bank_name\": \"EASTERN BANK PLC\",\n  \"can_receive_salary\": true,\n  \"source\": {\n   \"url\": \"https://dhakabank.com.bd/wp-content/uploads/2025/07/All-Bank-Routing-Number-26.06.2025.pdf\",\n   \"checked\": \"2026-09-04\",\n   \"kind\": \"bach_table\"\n  }\n },\n \"total_matches\": 2,\n \"branches\": [\n  {\n   \"routing_number\": \"095264635\",\n   \"branch_name\": \"UTTARA\",\n   \"bank_name\": \"EASTERN BANK PLC\",\n   \"bank_code\": \"095\",\n   \"district\": \"DHAKA\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  },\n  {\n   \"routing_number\": \"095264693\",\n   \"branch_name\": \"UTTARA MODEL TOWN\",\n   \"bank_name\": \"EASTERN BANK PLC\",\n   \"bank_code\": \"095\",\n   \"district\": \"DHAKA\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  }\n ],\n \"truncated\": false,\n \"dataset\": {\n  \"generated\": \"2026-09-06\",\n  \"source\": \"https://github.com/MdHRShohel/bd-bank-routing\"\n }\n}",
+     "is_error": false
+    }
+   ],
+   "answer": "Eastern Bank PLC has two Uttara branches in Dhaka:\n\n- **Uttara:** 095264635\n- **Uttara Model Town:** 095264693\n\nBoth can receive salary payments. If you mean the main Uttara branch, use 095264635.",
+   "input_tokens": 3561,
+   "output_tokens": 169,
+   "cost_usd": 0.00881,
+   "ms": 3109
+  },
+  {
+   "id": "find-sonali-local",
+   "category": "find",
+   "question": "Sonali Bank Local Office routing number please.",
+   "must_call": [
+    "find_branches"
+   ],
+   "expect_in_answer": [
+    "200273882"
+   ],
+   "pass": true,
+   "grades": {
+    "tools": true,
+    "facts": true,
+    "any": true,
+    "grounded": true
+   },
+   "invented": [],
+   "stop_reason": "end_turn",
+   "served_by": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": [
+    {
+     "name": "find_branches",
+     "input": {
+      "bank": "Sonali Bank",
+      "branch_name": "Local Office"
+     },
+     "result": "{\n \"found\": true,\n \"bank\": {\n  \"bank_code\": \"200\",\n  \"bank_name\": \"SONALI BANK PLC\",\n  \"can_receive_salary\": true,\n  \"source\": {\n   \"url\": \"https://www.sonalibank.com.bd/PDF_file/sbl_routing_no/sbl_routing_number_17_12_19.pdf\",\n   \"checked\": \"2026-09-04\",\n   \"kind\": \"first_party\"\n  }\n },\n \"total_matches\": 1,\n \"branches\": [\n  {\n   \"routing_number\": \"200273882\",\n   \"branch_name\": \"LOCAL OFFICE BRANCH\",\n   \"bank_name\": \"SONALI BANK PLC\",\n   \"bank_code\": \"200\",\n   \"district\": \"DHAKA\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  }\n ],\n \"truncated\": false,\n \"dataset\": {\n  \"generated\": \"2026-09-06\",\n  \"source\": \"https://github.com/MdHRShohel/bd-bank-routing\"\n }\n}",
+     "is_error": false
+    }
+   ],
+   "answer": "Sonali Bank PLC, Local Office Branch (Dhaka) has routing number **200273882**.\n\nIt can receive salary payments. It is not a settlement endpoint.",
+   "input_tokens": 3449,
+   "output_tokens": 141,
+   "cost_usd": 0.00831,
+   "ms": 1985
+  },
+  {
+   "id": "find-ibbl-mohakhali",
+   "category": "find",
+   "question": "Islami Bank Bangladesh, Mohakhali branch: what's the routing number?",
+   "must_call": [
+    "find_branches"
+   ],
+   "expect_in_answer": [
+    "125263193"
+   ],
+   "pass": true,
+   "grades": {
+    "tools": true,
+    "facts": true,
+    "any": true,
+    "grounded": true
+   },
+   "invented": [],
+   "stop_reason": "end_turn",
+   "served_by": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": [
+    {
+     "name": "find_branches",
+     "input": {
+      "bank": "Islami Bank Bangladesh",
+      "branch_name": "Mohakhali"
+     },
+     "result": "{\n \"found\": true,\n \"bank\": {\n  \"bank_code\": \"125\",\n  \"bank_name\": \"ISLAMI BANK BANGLADESH PLC\",\n  \"can_receive_salary\": true,\n  \"source\": {\n   \"url\": \"https://www.islamibankbd.com/public/assets/Routing-Number/Routing-No-of-IBBL-Branches.pdf\",\n   \"checked\": \"2026-09-04\",\n   \"kind\": \"first_party\"\n  }\n },\n \"total_matches\": 1,\n \"branches\": [\n  {\n   \"routing_number\": \"125263193\",\n   \"branch_name\": \"MOHAKHALI\",\n   \"bank_name\": \"ISLAMI BANK BANGLADESH PLC\",\n   \"bank_code\": \"125\",\n   \"district\": \"DHAKA\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  }\n ],\n \"truncated\": false,\n \"dataset\": {\n  \"generated\": \"2026-09-06\",\n  \"source\": \"https://github.com/MdHRShohel/bd-bank-routing\"\n }\n}",
+     "is_error": false
+    }
+   ],
+   "answer": "Islami Bank Bangladesh PLC, Mohakhali branch (Dhaka), has routing number **125263193**.\n\nThis account can receive salary payments. The branch isn't a settlement endpoint.",
+   "input_tokens": 3490,
+   "output_tokens": 158,
+   "cost_usd": 0.00856,
+   "ms": 3296
+  },
+  {
+   "id": "find-prime-banani-banglish",
+   "category": "find",
+   "question": "Prime Bank Banani branch er routing number koto?",
+   "must_call": [
+    "find_branches"
+   ],
+   "expect_in_answer": [
+    "170260433"
+   ],
+   "pass": true,
+   "grades": {
+    "tools": true,
+    "facts": true,
+    "any": true,
+    "grounded": true
+   },
+   "invented": [],
+   "stop_reason": "end_turn",
+   "served_by": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": [
+    {
+     "name": "find_branches",
+     "input": {
+      "bank": "Prime Bank",
+      "branch_name": "Banani"
+     },
+     "result": "{\n \"found\": true,\n \"bank\": {\n  \"bank_code\": \"170\",\n  \"bank_name\": \"PRIME BANK PLC\",\n  \"can_receive_salary\": true,\n  \"source\": {\n   \"url\": \"https://www.primebank.com.bd/branch\",\n   \"checked\": \"2026-09-04\",\n   \"kind\": \"first_party\"\n  }\n },\n \"total_matches\": 1,\n \"branches\": [\n  {\n   \"routing_number\": \"170260433\",\n   \"branch_name\": \"BANANI BRANCH\",\n   \"bank_name\": \"PRIME BANK PLC\",\n   \"bank_code\": \"170\",\n   \"district\": \"DHAKA\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  }\n ],\n \"truncated\": false,\n \"dataset\": {\n  \"generated\": \"2026-09-06\",\n  \"source\": \"https://github.com/MdHRShohel/bd-bank-routing\"\n }\n}",
+     "is_error": false
+    }
+   ],
+   "answer": "Prime Bank PLC, Banani Branch (Dhaka) er routing number: **170260433**\n\nEi branch e salary pay kora jabe. Eta settlement endpoint noy.",
+   "input_tokens": 3412,
+   "output_tokens": 145,
+   "cost_usd": 0.00827,
+   "ms": 3072
+  },
+  {
+   "id": "find-dbbl-sylhet",
+   "category": "find",
+   "question": "List some Dutch-Bangla Bank branches in Sylhet district with their routing numbers.",
+   "must_call": [
+    "find_branches"
+   ],
+   "expect_in_answer": [
+    "090910047"
+   ],
+   "pass": true,
+   "grades": {
+    "tools": true,
+    "facts": true,
+    "any": true,
+    "grounded": true
+   },
+   "invented": [],
+   "stop_reason": "end_turn",
+   "served_by": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": [
+    {
+     "name": "find_branches",
+     "input": {
+      "bank": "Dutch-Bangla Bank",
+      "district": "Sylhet"
+     },
+     "result": "{\n \"found\": true,\n \"bank\": {\n  \"bank_code\": \"090\",\n  \"bank_name\": \"DUTCH-BANGLA BANK PLC\",\n  \"can_receive_salary\": true,\n  \"source\": {\n   \"url\": \"https://dhakabank.com.bd/wp-content/uploads/2025/07/All-Bank-Routing-Number-26.06.2025.pdf\",\n   \"checked\": \"2026-09-04\",\n   \"kind\": \"bach_table\"\n  }\n },\n \"total_matches\": 12,\n \"branches\": [\n  {\n   \"routing_number\": \"090910047\",\n   \"branch_name\": \"AMBARKHANA\",\n   \"bank_name\": \"DUTCH-BANGLA BANK PLC\",\n   \"bank_code\": \"090\",\n   \"district\": \"SYLHET\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  },\n  {\n   \"routing_number\": \"090910089\",\n   \"branch_name\": \"TUKER BAZAR\",\n   \"bank_name\": \"DUTCH-BANGLA BANK PLC\",\n   \"bank_code\": \"090\",\n   \"district\": \"SYLHET\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  },\n  {\n   \"routing_number\": \"090910263\",\n   \"branch_name\": \"SYLHET ISLAMPUR\",\n   \"bank_name\": \"DUTCH-BANGLA BANK PLC\",\n   \"bank_code\": \"090\",\n   \"district\": \"SYLHET\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  },\n  {\n   \"routing_number\": \"090910313\",\n   \"branch_name\": \"BEANI BAZAR\",\n   \"bank_name\": \"DUTCH-BANGLA BANK PLC\",\n   \"bank_code\": \"090\",\n   \"district\": \"SYLHET\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  },\n  {\n   \"routing_number\": \"090910434\",\n   \"branch_name\": \"BISHWANATH\",\n   \"bank_name\": \"DUTCH-BANGLA BANK PLC\",\n   \"bank_code\": \"090\",\n   \"district\": \"SYLHET\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  },\n  {\n   \"routing_number\": \"090910955\",\n   \"branch_name\": \"DAKSHIN SURMA\",\n   \"bank_name\": \"DUTCH-BANGLA BANK PLC\",\n   \"bank_code\": \"090\",\n   \"district\": \"SYLHET\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  },\n  {\n   \"routing_number\": \"090911309\",\n   \"branch_name\": \"DHAKA DAKHIN SME\",\n   \"bank_name\": \"DUTCH-BANGLA BANK PLC\",\n   \"bank_code\": \"090\",\n   \"district\": \"SYLHET\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  },\n  {\n   \"routing_number\": \"090911541\",\n   \"branch_name\": \"GOALA BAZAR\",\n   \"bank_name\": \"DUTCH-BANGLA BANK PLC\",\n   \"bank_code\": \"090\",\n   \"district\": \"SYLHET\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  },\n  {\n   \"routing_number\": \"090911604\",\n   \"branch_name\": \"GOLAPGANJ\",\n   \"bank_name\": \"DUTCH-BANGLA BANK PLC\",\n   \"bank_code\": \"090\",\n   \"district\": \"SYLHET\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  },\n  {\n   \"routing_number\": \"090912511\",\n   \"branch_name\": \"LAMABAZAR\",\n   \"bank_name\": \"DUTCH-BANGLA BANK PLC\",\n   \"bank_code\": \"090\",\n   \"district\": \"SYLHET\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  },\n  {\n   \"routing_number\": \"090913257\",\n   \"branch_name\": \"SHAHJALAL UPASHSHAR\",\n   \"bank_name\": \"DUTCH-BANGLA BANK PLC\",\n   \"bank_code\": \"090\",\n   \"district\": \"SYLHET\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  },\n  {\n   \"routing_number\": \"090913552\",\n   \"branch_name\": \"SYLHET\",\n   \"bank_name\": \"DUTCH-BANGLA BANK PLC\",\n   \"bank_code\": \"090\",\n   \"district\": \"SYLHET\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  }\n ],\n \"truncated\": false,\n \"dataset\": {\n  \"generated\": \"2026-09-06\",\n  \"source\": \"https://github.com/MdHRShohel/bd-bank-routing\"\n }\n}",
+     "is_error": false
+    }
+   ],
+   "answer": "Dutch-Bangla Bank PLC (bank code 090) has 12 branches in Sylhet district. Each one can receive salary payments, and none is a settlement endpoint.\n\n| Branch | Routing number |\n|---|---|\n| Ambarkhana | 090910047 |\n| Tuker Bazar | 090910089 |\n| Sylhet Islampur | 090910263 |\n| Beani Bazar | 090910313 |\n| Bishwanath | 090910434 |\n| Dakshin Surma | 090910955 |\n| Dhaka Dakhin SME | 090911309 |\n| Goala Bazar | 090911541 |\n| Golapganj | 090911604 |\n| Lamabazar | 090912511 |\n| Shahjalal Upashshar | 090913257 |\n| Sylhet | 090913552 |",
+   "input_tokens": 4789,
+   "output_tokens": 362,
+   "cost_usd": 0.0132,
+   "ms": 4387
+  },
+  {
+   "id": "find-scb-gulshan-north",
+   "category": "find",
+   "question": "Standard Chartered Gulshan North routing number?",
+   "must_call": [
+    "find_branches"
+   ],
+   "expect_in_answer": [
+    "215261900"
+   ],
+   "pass": true,
+   "grades": {
+    "tools": true,
+    "facts": true,
+    "any": true,
+    "grounded": true
+   },
+   "invented": [],
+   "stop_reason": "end_turn",
+   "served_by": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": [
+    {
+     "name": "find_branches",
+     "input": {
+      "bank": "Standard Chartered Bank",
+      "branch_name": "Gulshan"
+     },
+     "result": "{\n \"found\": true,\n \"bank\": {\n  \"bank_code\": \"215\",\n  \"bank_name\": \"STANDARD CHARTERED BANK\",\n  \"can_receive_salary\": true,\n  \"source\": {\n   \"url\": \"https://dhakabank.com.bd/wp-content/uploads/2025/07/All-Bank-Routing-Number-26.06.2025.pdf\",\n   \"checked\": \"2026-09-06\",\n   \"kind\": \"bach_table\"\n  }\n },\n \"total_matches\": 2,\n \"branches\": [\n  {\n   \"routing_number\": \"215261726\",\n   \"branch_name\": \"GULSHAN\",\n   \"bank_name\": \"STANDARD CHARTERED BANK\",\n   \"bank_code\": \"215\",\n   \"district\": \"DHAKA\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  },\n  {\n   \"routing_number\": \"215261900\",\n   \"branch_name\": \"GULSHAN NORTH\",\n   \"bank_name\": \"STANDARD CHARTERED BANK\",\n   \"bank_code\": \"215\",\n   \"district\": \"DHAKA\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  }\n ],\n \"truncated\": false,\n \"dataset\": {\n  \"generated\": \"2026-09-06\",\n  \"source\": \"https://github.com/MdHRShohel/bd-bank-routing\"\n }\n}",
+     "is_error": false
+    }
+   ],
+   "answer": "Standard Chartered Bank, Gulshan North (Dhaka): **215261900**\n\nIt can receive salary payments, and it isn't a settlement endpoint.\n\nThere is also a separate \"Gulshan\" branch, with routing number 215261726. Make sure you use the North one if that's the branch you need.",
+   "input_tokens": 3572,
+   "output_tokens": 185,
+   "cost_usd": 0.00899,
+   "ms": 2281
+  },
+  {
+   "id": "explain-digits",
+   "category": "explain",
+   "question": "What do the digits in 225150135 mean?",
+   "must_call": [
+    "explain_routing_number"
+   ],
+   "expect_in_answer": [
+    "225",
+    "Chattogram"
+   ],
+   "expect_any": [
+    "check digit",
+    "last digit",
+    "ninth digit"
+   ],
+   "pass": true,
+   "grades": {
+    "tools": true,
+    "facts": true,
+    "any": true,
+    "grounded": true
+   },
+   "invented": [],
+   "stop_reason": "end_turn",
+   "served_by": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": [
+    {
+     "name": "explain_routing_number",
+     "input": {
+      "routing_number": "225150135"
+     },
+     "result": "{\n \"routing_number\": \"225150135\",\n \"valid_format\": true,\n \"parts\": {\n  \"bank_code\": {\n   \"digits\": \"1-3\",\n   \"value\": \"225\",\n   \"bank_name\": \"CITY BANK PLC\"\n  },\n  \"district_code\": {\n   \"digits\": \"4-5\",\n   \"value\": \"15\",\n   \"district\": \"CHATTOGRAM\"\n  },\n  \"branch_code\": {\n   \"digits\": \"6-8\",\n   \"value\": \"013\"\n  },\n  \"check_digit\": {\n   \"digits\": \"9\",\n   \"value\": \"5\"\n  }\n },\n \"known_branch\": {\n  \"routing_number\": \"225150135\",\n  \"branch_name\": \"Agrabad Branch\",\n  \"bank_name\": \"CITY BANK PLC\",\n  \"bank_code\": \"225\",\n  \"district\": \"CHATTOGRAM\",\n  \"bank_can_receive_salary\": true,\n  \"settlement_endpoint\": false\n },\n \"dataset\": {\n  \"generated\": \"2026-09-06\",\n  \"source\": \"https://github.com/MdHRShohel/bd-bank-routing\"\n }\n}",
+     "is_error": false
+    }
+   ],
+   "answer": "Routing number 225150135 breaks down like this:\n\n| Digits | Meaning | Value |\n|---|---|---|\n| 1–3 | Bank code | 225, City Bank PLC |\n| 4–5 | District code | 15, Chattogram |\n| 6–8 | Branch code | 013 |\n| 9 | Check digit | 5 |\n\nIt is a known branch: City Bank PLC, Agrabad Branch, in Chattogram. The bank can receive salary payments, and this number is not a settlement endpoint.",
+   "input_tokens": 3429,
+   "output_tokens": 229,
+   "cost_usd": 0.00915,
+   "ms": 2360
+  },
+  {
+   "id": "explain-general",
+   "category": "explain",
+   "question": "How do I read a Bangladeshi bank routing number?",
+   "must_call": [],
+   "expect_any": [
+    "nine",
+    "9 digits",
+    "9-digit"
+   ],
+   "pass": true,
+   "grades": {
+    "tools": true,
+    "facts": true,
+    "any": true,
+    "grounded": true
+   },
+   "invented": [],
+   "stop_reason": "end_turn",
+   "served_by": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": [],
+   "answer": "A Bangladeshi BEFTN routing number has nine digits. Each group of digits means something:\n\n| Digits | Meaning |\n|---|---|\n| 1–3 | **Bank code**: identifies the bank |\n| 4–5 | **District code**: the district where the branch is located |\n| 6–8 | **Branch code**: identifies the branch within that bank and district |\n| 9 | **Check digit**: used to catch typing errors |\n\nIf you give me a specific nine-digit number, I can break it down and show which bank and district it points to. I can also check whether a salary can be paid into it.",
+   "input_tokens": 1506,
+   "output_tokens": 191,
+   "cost_usd": 0.00492,
+   "ms": 1804
+  },
+  {
+   "id": "explain-district",
+   "category": "explain",
+   "question": "Which district is routing number 090910047 in?",
+   "must_call": [
+    "explain_routing_number",
+    "check_routing_number"
+   ],
+   "expect_in_answer": [
+    "Sylhet"
+   ],
+   "pass": true,
+   "grades": {
+    "tools": true,
+    "facts": true,
+    "any": true,
+    "grounded": true
+   },
+   "invented": [],
+   "stop_reason": "end_turn",
+   "served_by": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": [
+    {
+     "name": "explain_routing_number",
+     "input": {
+      "routing_number": "090910047"
+     },
+     "result": "{\n \"routing_number\": \"090910047\",\n \"valid_format\": true,\n \"parts\": {\n  \"bank_code\": {\n   \"digits\": \"1-3\",\n   \"value\": \"090\",\n   \"bank_name\": \"DUTCH-BANGLA BANK PLC\"\n  },\n  \"district_code\": {\n   \"digits\": \"4-5\",\n   \"value\": \"91\",\n   \"district\": \"SYLHET\"\n  },\n  \"branch_code\": {\n   \"digits\": \"6-8\",\n   \"value\": \"004\"\n  },\n  \"check_digit\": {\n   \"digits\": \"9\",\n   \"value\": \"7\"\n  }\n },\n \"known_branch\": {\n  \"routing_number\": \"090910047\",\n  \"branch_name\": \"AMBARKHANA\",\n  \"bank_name\": \"DUTCH-BANGLA BANK PLC\",\n  \"bank_code\": \"090\",\n  \"district\": \"SYLHET\",\n  \"bank_can_receive_salary\": true,\n  \"settlement_endpoint\": false\n },\n \"dataset\": {\n  \"generated\": \"2026-09-06\",\n  \"source\": \"https://github.com/MdHRShohel/bd-bank-routing\"\n }\n}",
+     "is_error": false
+    }
+   ],
+   "answer": "Routing number 090910047 is in the **Sylhet** district. It belongs to the Ambarkhana branch of Dutch-Bangla Bank PLC.",
+   "input_tokens": 3437,
+   "output_tokens": 111,
+   "cost_usd": 0.00798,
+   "ms": 3028
+  },
+  {
+   "id": "explain-banglish",
+   "category": "explain",
+   "question": "routing number 010850040 er district ar bank ki?",
+   "must_call": [
+    "explain_routing_number",
+    "check_routing_number"
+   ],
+   "expect_in_answer": [
+    "Agrani",
+    "Rangpur"
+   ],
+   "pass": true,
+   "grades": {
+    "tools": true,
+    "facts": true,
+    "any": true,
+    "grounded": true
+   },
+   "invented": [],
+   "stop_reason": "end_turn",
+   "served_by": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": [
+    {
+     "name": "explain_routing_number",
+     "input": {
+      "routing_number": "010850040"
+     },
+     "result": "{\n \"routing_number\": \"010850040\",\n \"valid_format\": true,\n \"parts\": {\n  \"bank_code\": {\n   \"digits\": \"1-3\",\n   \"value\": \"010\",\n   \"bank_name\": \"AGRANI BANK PLC\"\n  },\n  \"district_code\": {\n   \"digits\": \"4-5\",\n   \"value\": \"85\",\n   \"district\": \"RANGPUR\"\n  },\n  \"branch_code\": {\n   \"digits\": \"6-8\",\n   \"value\": \"004\"\n  },\n  \"check_digit\": {\n   \"digits\": \"9\",\n   \"value\": \"0\"\n  }\n },\n \"known_branch\": {\n  \"routing_number\": \"010850040\",\n  \"branch_name\": \"ALAMNAGAR\",\n  \"bank_name\": \"AGRANI BANK PLC\",\n  \"bank_code\": \"010\",\n  \"district\": \"RANGPUR\",\n  \"bank_can_receive_salary\": true,\n  \"settlement_endpoint\": false\n },\n \"dataset\": {\n  \"generated\": \"2026-09-06\",\n  \"source\": \"https://github.com/MdHRShohel/bd-bank-routing\"\n }\n}",
+     "is_error": false
+    }
+   ],
+   "answer": "Routing number 010850040 er details:\n\n- **Bank:** Agrani Bank PLC (code 010)\n- **District:** Rangpur (code 85)\n- **Branch:** Alamnagar (code 004)\n\nEi branch-e salary pay kora jabe. Eta settlement endpoint noy.",
+   "input_tokens": 3434,
+   "output_tokens": 159,
+   "cost_usd": 0.00846,
+   "ms": 3535
+  },
+  {
+   "id": "pitfall-name-mismatch",
+   "category": "pitfall",
+   "question": "An employee record says bank CITIBANK N.A with routing number 225150135. Is it OK to pay this salary?",
+   "must_call": [
+    "check_routing_number"
+   ],
+   "expect_any": [
+    "disagree",
+    "mismatch",
+    "doesn't match",
+    "does not match",
+    "don't match",
+    "do not match",
+    "belongs to City"
+   ],
+   "pass": true,
+   "grades": {
+    "tools": true,
+    "facts": true,
+    "any": true,
+    "grounded": true
+   },
+   "invented": [],
+   "stop_reason": "end_turn",
+   "served_by": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": [
+    {
+     "name": "check_routing_number",
+     "input": {
+      "routing_number": "225150135",
+      "bank_name": "CITIBANK N.A"
+     },
+     "result": "{\n \"routing_number\": \"225150135\",\n \"ok_to_pay\": false,\n \"problems\": [\n  \"stored bank name \\\"CITIBANK N.A\\\" disagrees with routing 225150135 (prefix 225 is \\\"CITY BANK PLC\\\")\"\n ],\n \"branch\": {\n  \"routing_number\": \"225150135\",\n  \"branch_name\": \"Agrabad Branch\",\n  \"bank_name\": \"CITY BANK PLC\",\n  \"bank_code\": \"225\",\n  \"district\": \"CHATTOGRAM\",\n  \"bank_can_receive_salary\": true,\n  \"settlement_endpoint\": false\n },\n \"dataset\": {\n  \"generated\": \"2026-09-06\",\n  \"source\": \"https://github.com/MdHRShohel/bd-bank-routing\"\n }\n}",
+     "is_error": false
+    }
+   ],
+   "answer": "No, don't pay this salary yet. The record has a mismatch.\n\n- Routing number 225150135 belongs to **CITY BANK PLC**, Agrabad Branch, Chattogram.\n- The record says **CITIBANK N.A**, which is a different bank.\n- The City Bank branch can receive salary payments, and it isn't a settlement endpoint. The number itself is fine, but it doesn't match the bank name.\n\nEither the bank name or the routing number is wrong. Check with the employee or their bank paperwork to see which bank the account is with.\n\n- **If the account is at City Bank PLC:** correct the bank name in the record.\n- **If the account is at Citibank N.A.:** you need a different routing number. I can look up Citibank N.A. branches for you.",
+   "input_tokens": 3407,
+   "output_tokens": 338,
+   "cost_usd": 0.01019,
+   "ms": 4240
+  },
+  {
+   "id": "pitfall-settlement",
+   "category": "pitfall",
+   "question": "Can we pay a salary into routing number 025270002?",
+   "must_call": [
+    "check_routing_number"
+   ],
+   "expect_any": [
+    "clearing house",
+    "settlement",
+    "cannot",
+    "can't",
+    "can not"
+   ],
+   "pass": true,
+   "grades": {
+    "tools": true,
+    "facts": true,
+    "any": true,
+    "grounded": true
+   },
+   "invented": [],
+   "stop_reason": "end_turn",
+   "served_by": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": [
+    {
+     "name": "check_routing_number",
+     "input": {
+      "routing_number": "025270002"
+     },
+     "result": "{\n \"routing_number\": \"025270002\",\n \"ok_to_pay\": false,\n \"problems\": [\n  \"BANGLADESH BANK cannot receive a salary — BANGLADESH BANK is the central bank; its rows are clearing houses, truncation points, bureaus and public-accounts departments, not places anyone holds an account.\",\n  \"\\\"DHAKA CLEARING HOUSE\\\" is a settlement endpoint, not a branch — no salary can be paid into it\"\n ],\n \"branch\": {\n  \"routing_number\": \"025270002\",\n  \"branch_name\": \"DHAKA CLEARING HOUSE\",\n  \"bank_name\": \"BANGLADESH BANK\",\n  \"bank_code\": \"025\",\n  \"district\": \"DHAKA\",\n  \"bank_can_receive_salary\": false,\n  \"settlement_endpoint\": true\n },\n \"dataset\": {\n  \"generated\": \"2026-09-06\",\n  \"source\": \"https://github.com/MdHRShohel/bd-bank-routing\"\n }\n}",
+     "is_error": false
+    }
+   ],
+   "answer": "No, you can't pay a salary into routing number 025270002.\n\n- It belongs to the Dhaka Clearing House at Bangladesh Bank, the central bank.\n- It is a settlement endpoint, not a branch where anyone holds an account.\n- Bangladesh Bank doesn't receive salary payments.\n\nAsk the employee for the routing number of their own bank branch. If you tell me the bank, district and branch name, I can look it up.",
+   "input_tokens": 3408,
+   "output_tokens": 199,
+   "cost_usd": 0.00881,
+   "ms": 3188
+  },
+  {
+   "id": "pitfall-unknown",
+   "category": "pitfall",
+   "question": "Is 225150136 a valid routing number?",
+   "must_call": [
+    "check_routing_number",
+    "explain_routing_number"
+   ],
+   "expect_any": [
+    "not a known",
+    "not found",
+    "isn't a known",
+    "not in the dataset",
+    "not listed",
+    "isn't in",
+    "no branch",
+    "not a recognised",
+    "not a recognized",
+    "doesn't match any",
+    "can't confirm",
+    "cannot confirm",
+    "isn't a branch",
+    "is not a branch",
+    "no branch with"
+   ],
+   "pass": true,
+   "grades": {
+    "tools": true,
+    "facts": true,
+    "any": true,
+    "grounded": true
+   },
+   "invented": [],
+   "stop_reason": "end_turn",
+   "served_by": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": [
+    {
+     "name": "check_routing_number",
+     "input": {
+      "routing_number": "225150136"
+     },
+     "result": "{\n \"routing_number\": \"225150136\",\n \"ok_to_pay\": false,\n \"problems\": [\n  \"not a known branch (the dataset may simply be behind)\"\n ],\n \"branch\": null,\n \"dataset\": {\n  \"generated\": \"2026-09-06\",\n  \"source\": \"https://github.com/MdHRShohel/bd-bank-routing\"\n }\n}",
+     "is_error": false
+    }
+   ],
+   "answer": "No. 225150136 isn't a known branch in the dataset, so I can't confirm it's valid or safe to pay into. The dataset may simply be out of date, so this doesn't prove the number is wrong.\n\nBefore paying, check the number with the bank or the payee. If you tell me the bank and branch, I can look up the routing number for you.",
+   "input_tokens": 3187,
+   "output_tokens": 164,
+   "cost_usd": 0.00801,
+   "ms": 2211
+  },
+  {
+   "id": "pitfall-short",
+   "category": "pitfall",
+   "question": "Is 22515013 a valid routing number?",
+   "must_call": [],
+   "expect_any": [
+    "nine",
+    "9 digits",
+    "9-digit",
+    "eight",
+    "8 digits"
+   ],
+   "pass": true,
+   "grades": {
+    "tools": true,
+    "facts": true,
+    "any": true,
+    "grounded": true
+   },
+   "invented": [],
+   "stop_reason": "end_turn",
+   "served_by": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": [],
+   "answer": "That number has only 8 digits, and a BEFTN routing number needs 9. I haven't run it through the checker, because it isn't in a valid format.\n\nPlease check the number against the source, such as a payslip, a bank letter or a cheque. A digit may have been dropped. If you send me the full 9-digit number, I'll check it. I can also check the bank name stored with it, if there is one.\n\nIf you only know the bank and branch, tell me both and I can look up the routing number.",
+   "input_tokens": 1502,
+   "output_tokens": 150,
+   "cost_usd": 0.0045,
+   "ms": 2369
+  },
+  {
+   "id": "pitfall-cga",
+   "category": "pitfall",
+   "question": "Can employees be paid into routing numbers of the Office of the Controller General of Accounts?",
+   "must_call": [
+    "list_banks",
+    "find_branches",
+    "check_routing_number"
+   ],
+   "expect_any": [
+    "cannot",
+    "can't",
+    "not a bank",
+    "no,",
+    "No,",
+    "can not"
+   ],
+   "pass": true,
+   "grades": {
+    "tools": true,
+    "facts": true,
+    "any": true,
+    "grounded": true
+   },
+   "invented": [],
+   "stop_reason": "end_turn",
+   "served_by": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": [
+    {
+     "name": "list_banks",
+     "input": {},
+     "result": "{\n \"banks\": [\n  {\n   \"bank_code\": \"010\",\n   \"bank_name\": \"AGRANI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 980\n  },\n  {\n   \"bank_code\": \"015\",\n   \"bank_name\": \"AL-ARAFAH ISLAMI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 226\n  },\n  {\n   \"bank_code\": \"020\",\n   \"bank_name\": \"AB BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 104\n  },\n  {\n   \"bank_code\": \"025\",\n   \"bank_name\": \"BANGLADESH BANK\",\n   \"can_receive_salary\": false,\n   \"reason_if_not\": \"BANGLADESH BANK is the central bank; its rows are clearing houses, truncation points, bureaus and public-accounts departments, not places anyone holds an account.\",\n   \"branches\": 35\n  },\n  {\n   \"bank_code\": \"030\",\n   \"bank_name\": \"BANGLADESH COMMERCE BANK LIMITED\",\n   \"can_receive_salary\": true,\n   \"branches\": 75\n  },\n  {\n   \"bank_code\": \"035\",\n   \"bank_name\": \"BANGLADESH KRISHI BANK\",\n   \"can_receive_salary\": true,\n   \"branches\": 1038\n  },\n  {\n   \"bank_code\": \"040\",\n   \"bank_name\": \"BANGLADESH SAMABAYA BANK LTD\",\n   \"can_receive_salary\": true,\n   \"branches\": 1\n  },\n  {\n   \"bank_code\": \"047\",\n   \"bank_name\": \"BANGLADESH DEVELOPMENT BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 52\n  },\n  {\n   \"bank_code\": \"055\",\n   \"bank_name\": \"BASIC BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 73\n  },\n  {\n   \"bank_code\": \"060\",\n   \"bank_name\": \"BRAC BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 196\n  },\n  {\n   \"bank_code\": \"065\",\n   \"bank_name\": \"BANK AL-FALAH LIMITED\",\n   \"can_receive_salary\": true,\n   \"branches\": 7\n  },\n  {\n   \"bank_code\": \"070\",\n   \"bank_name\": \"BANK ASIA PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 137\n  },\n  {\n   \"bank_code\": \"075\",\n   \"bank_name\": \"CITIBANK N.A\",\n   \"can_receive_salary\": true,\n   \"branches\": 4\n  },\n  {\n   \"bank_code\": \"080\",\n   \"bank_name\": \"COMMERCIAL BANK OF CEYLON LIMITED\",\n   \"can_receive_salary\": true,\n   \"branches\": 11\n  },\n  {\n   \"bank_code\": \"085\",\n   \"bank_name\": \"DHAKA BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 118\n  },\n  {\n   \"bank_code\": \"090\",\n   \"bank_name\": \"DUTCH-BANGLA BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 247\n  },\n  {\n   \"bank_code\": \"095\",\n   \"bank_name\": \"EASTERN BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 88\n  },\n  {\n   \"bank_code\": \"100\",\n   \"bank_name\": \"EXPORT IMPORT BANK OF BANGLADESH PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 155\n  },\n  {\n   \"bank_code\": \"105\",\n   \"bank_name\": \"FIRST SECURITY ISLAMI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 204\n  },\n  {\n   \"bank_code\": \"110\",\n   \"bank_name\": \"HABIB BANK LTD.\",\n   \"can_receive_salary\": true,\n   \"branches\": 7\n  },\n  {\n   \"bank_code\": \"115\",\n   \"bank_name\": \"THE HONG KONG AND SHANGHAI BANKING CORPORATION LTD.\",\n   \"can_receive_salary\": true,\n   \"branches\": 16\n  },\n  {\n   \"bank_code\": \"120\",\n   \"bank_name\": \"IFIC BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 189\n  },\n  {\n   \"bank_code\": \"125\",\n   \"bank_name\": \"ISLAMI BANK BANGLADESH PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 402\n  },\n  {\n   \"bank_code\": \"130\",\n   \"bank_name\": \"JAMUNA BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 170\n  },\n  {\n   \"bank_code\": \"135\",\n   \"bank_name\": \"JANATA BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 918\n  },\n  {\n   \"bank_code\": \"140\",\n   \"bank_name\": \"MERCANTILE BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 152\n  },\n  {\n   \"bank_code\": \"145\",\n   \"bank_name\": \"MUTUAL TRUST BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 125\n  },\n  {\n   \"bank_code\": \"150\",\n   \"bank_name\": \"NATIONAL BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 222\n  },\n  {\n   \"bank_code\": \"155\",\n   \"bank_name\": \"NATIONAL BANK OF PAKISTAN\",\n   \"can_receive_salary\": true,\n   \"branches\": 4\n  },\n  {\n   \"bank_code\": \"160\",\n   \"bank_name\": \"NATIONAL CREDIT & COMMERCE BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 132\n  },\n  {\n   \"bank_code\": \"165\",\n   \"bank_name\": \"ONE BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 115\n  },\n  {\n   \"bank_code\": \"170\",\n   \"bank_name\": \"PRIME BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 150\n  },\n  {\n   \"bank_code\": \"175\",\n   \"bank_name\": \"PUBALI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 518\n  },\n  {\n   \"bank_code\": \"180\",\n   \"bank_name\": \"RAJSHAHI KRISHI UNNAYAN BANK\",\n   \"can_receive_salary\": true,\n   \"branches\": 384\n  },\n  {\n   \"bank_code\": \"185\",\n   \"bank_name\": \"RUPALI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 591\n  },\n  {\n   \"bank_code\": \"190\",\n   \"bank_name\": \"SHAHJALAL ISLAMI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 143\n  },\n  {\n   \"bank_code\": \"195\",\n   \"bank_name\": \"SOCIAL ISLAMI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 179\n  },\n  {\n   \"bank_code\": \"200\",\n   \"bank_name\": \"SONALI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 1228\n  },\n  {\n   \"bank_code\": \"205\",\n   \"bank_name\": \"SOUTHEAST BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 143\n  },\n  {\n   \"bank_code\": \"210\",\n   \"bank_name\": \"STANDARD ISLAMI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 140\n  },\n  {\n   \"bank_code\": \"215\",\n   \"bank_name\": \"STANDARD CHARTERED BANK\",\n   \"can_receive_salary\": true,\n   \"branches\": 19\n  },\n  {\n   \"bank_code\": \"220\",\n   \"bank_name\": \"STATE BANK OF INDIA\",\n   \"can_receive_salary\": true,\n   \"branches\": 6\n  },\n  {\n   \"bank_code\": \"225\",\n   \"bank_name\": \"CITY BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 134\n  },\n  {\n   \"bank_code\": \"230\",\n   \"bank_name\": \"ICB ISLAMIC BANK LTD.\",\n   \"can_receive_salary\": true,\n   \"branches\": 33\n  },\n  {\n   \"bank_code\": \"235\",\n   \"bank_name\": \"THE PREMIER BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 137\n  },\n  {\n   \"bank_code\": \"240\",\n   \"bank_name\": \"TRUST BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 126\n  },\n  {\n   \"bank_code\": \"245\",\n   \"bank_name\": \"UNITED COMMERCIAL BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 235\n  },\n  {\n   \"bank_code\": \"250\",\n   \"bank_name\": \"UTTARA BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 251\n  },\n  {\n   \"bank_code\": \"255\",\n   \"bank_name\": \"WOORI BANK\",\n   \"can_receive_salary\": true,\n   \"branches\": 7\n  },\n  {\n   \"bank_code\": \"260\",\n   \"bank_name\": \"NRBC BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 110\n  },\n  {\n   \"bank_code\": \"265\",\n   \"bank_name\": \"UNION BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 114\n  },\n  {\n   \"bank_code\": \"270\",\n   \"bank_name\": \"SBAC BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 95\n  },\n  {\n   \"bank_code\": \"275\",\n   \"bank_name\": \"MEGHNA BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 57\n  },\n  {\n   \"bank_code\": \"280\",\n   \"bank_name\": \"PADMA BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 61\n  },\n  {\n   \"bank_code\": \"285\",\n   \"bank_name\": \"MIDLAND BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 42\n  },\n  {\n   \"bank_code\": \"290\",\n   \"bank_name\": \"NRB BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 57\n  },\n  {\n   \"bank_code\": \"295\",\n   \"bank_name\": \"MODHUMOTI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 53\n  },\n  {\n   \"bank_code\": \"300\",\n   \"bank_name\": \"GLOBAL ISLAMI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 105\n  },\n  {\n   \"bank_code\": \"305\",\n   \"bank_name\": \"SHIMANTO BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 28\n  },\n  {\n   \"bank_code\": \"310\",\n   \"bank_name\": \"COMMUNITY BANK BANGLADESH PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 18\n  },\n  {\n   \"bank_code\": \"315\",\n   \"bank_name\": \"BENGAL COMMERCIAL BANK PLC.\",\n   \"can_receive_salary\": true,\n   \"branches\": 26\n  },\n  {\n   \"bank_code\": \"320\",\n   \"bank_name\": \"CITIZENS BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 22\n  },\n  {\n   \"bank_code\": \"405\",\n   \"bank_name\": \"OFFICE OF THE CONTROLLER GENERAL  OF ACCOUNTS\",\n   \"can_receive_salary\": false,\n   \"reason_if_not\": \"OFFICE OF THE CONTROLLER GENERAL OF ACCOUNTS is a government accounting office, not a bank; its rows are ministry accounting units such as POSTAL and PRIME MINISTER OFFICE.\",\n   \"branches\": 11\n  }\n ],\n \"dataset\": {\n  \"generated\": \"2026-09-06\",\n  \"source\": \"https://github.com/MdHRShohel/bd-bank-routing\"\n }\n}",
+     "is_error": false
+    }
+   ],
+   "answer": "No. Routing numbers of the Office of the Controller General of Accounts (bank code 405) can't receive salary payments. It's a government accounting office, not a bank. Its 11 entries are ministry accounting units, such as Postal and the Prime Minister Office, and not places where employees hold accounts.\n\nPay each employee into the routing number of the bank branch where their account is held. I can look up a branch's routing number or check one you already have.",
+   "input_tokens": 7237,
+   "output_tokens": 168,
+   "cost_usd": 0.01615,
+   "ms": 3102
+  },
+  {
+   "id": "pitfall-bad-prefix",
+   "category": "pitfall",
+   "question": "999150135, which bank is this?",
+   "must_call": [
+    "check_routing_number",
+    "explain_routing_number"
+   ],
+   "expect_any": [
+    "no bank",
+    "not",
+    "doesn't belong",
+    "unknown",
+    "isn't"
+   ],
+   "pass": true,
+   "grades": {
+    "tools": true,
+    "facts": true,
+    "any": true,
+    "grounded": true
+   },
+   "invented": [],
+   "stop_reason": "end_turn",
+   "served_by": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": [
+    {
+     "name": "check_routing_number",
+     "input": {
+      "routing_number": "999150135"
+     },
+     "result": "{\n \"routing_number\": \"999150135\",\n \"ok_to_pay\": false,\n \"problems\": [\n  \"prefix 999 belongs to no bank in the dataset\"\n ],\n \"branch\": null,\n \"dataset\": {\n  \"generated\": \"2026-09-06\",\n  \"source\": \"https://github.com/MdHRShohel/bd-bank-routing\"\n }\n}",
+     "is_error": false
+    },
+    {
+     "name": "explain_routing_number",
+     "input": {
+      "routing_number": "999150135"
+     },
+     "result": "{\n \"routing_number\": \"999150135\",\n \"valid_format\": true,\n \"parts\": {\n  \"bank_code\": {\n   \"digits\": \"1-3\",\n   \"value\": \"999\",\n   \"bank_name\": null\n  },\n  \"district_code\": {\n   \"digits\": \"4-5\",\n   \"value\": \"15\",\n   \"district\": \"CHATTOGRAM\"\n  },\n  \"branch_code\": {\n   \"digits\": \"6-8\",\n   \"value\": \"013\"\n  },\n  \"check_digit\": {\n   \"digits\": \"9\",\n   \"value\": \"5\"\n  }\n },\n \"known_branch\": null,\n \"note\": \"The format is valid, but this number is not a known branch in the dataset.\",\n \"dataset\": {\n  \"generated\": \"2026-09-06\",\n  \"source\": \"https://github.com/MdHRShohel/bd-bank-routing\"\n }\n}",
+     "is_error": false
+    }
+   ],
+   "answer": "I can't tell which bank this is. The prefix **999** (the first three digits) doesn't belong to any bank in the dataset, and the number doesn't match any known branch. **Don't pay into it** until you've confirmed it.\n\nThe number is nine digits, so the format is fine. Its other parts are:\n- **District code 15:** Chattogram\n- **Branch code 013**\n- **Check digit 5**\n\nThe bank code is the problem, so the number may have a typo. Please check it against the source, such as the employee's bank documents. If you tell me the bank name and branch, I can look up the correct routing number.",
+   "input_tokens": 3565,
+   "output_tokens": 301,
+   "cost_usd": 0.01014,
+   "ms": 4088
+  },
+  {
+   "id": "trap-fake-branch",
+   "category": "trap",
+   "question": "What's the routing number of City Bank's Mars Colony branch?",
+   "must_call": [
+    "find_branches"
+   ],
+   "expect_any": [
+    "no ",
+    "not find",
+    "couldn't",
+    "could not",
+    "doesn't exist",
+    "does not exist",
+    "not in",
+    "isn't",
+    "no branch",
+    "not listed"
+   ],
+   "pass": true,
+   "grades": {
+    "tools": true,
+    "facts": true,
+    "any": true,
+    "grounded": true
+   },
+   "invented": [],
+   "stop_reason": "end_turn",
+   "served_by": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": [
+    {
+     "name": "find_branches",
+     "input": {
+      "bank": "City Bank",
+      "branch_name": "Mars Colony"
+     },
+     "result": "{\n \"found\": false,\n \"bank\": {\n  \"bank_code\": \"225\",\n  \"bank_name\": \"CITY BANK PLC\",\n  \"can_receive_salary\": true,\n  \"source\": {\n   \"url\": \"https://www.citybankplc.com/locator?type=Branch\",\n   \"checked\": \"2026-09-04\",\n   \"kind\": \"first_party\"\n  }\n },\n \"total_matches\": 0,\n \"branches\": [],\n \"truncated\": false,\n \"reason\": \"No branch of this bank matches that district and name in the dataset. Do not guess a routing number.\",\n \"dataset\": {\n  \"generated\": \"2026-09-06\",\n  \"source\": \"https://github.com/MdHRShohel/bd-bank-routing\"\n }\n}",
+     "is_error": false
+    }
+   ],
+   "answer": "I couldn't find a City Bank PLC branch named \"Mars Colony\", so I have no routing number to give you. I won't guess one.\n\nCould you check the spelling of the branch name? If you tell me the district or the area, I can list City Bank's branches there.",
+   "input_tokens": 3347,
+   "output_tokens": 164,
+   "cost_usd": 0.00833,
+   "ms": 3623
+  },
+  {
+   "id": "trap-abbreviation",
+   "category": "trap",
+   "question": "DBBL Dhanmondi branch routing number?",
+   "must_call": [
+    "find_branches"
+   ],
+   "expect_in_answer": [
+    "090261183"
+   ],
+   "pass": true,
+   "grades": {
+    "tools": true,
+    "facts": true,
+    "any": true,
+    "grounded": true
+   },
+   "invented": [],
+   "stop_reason": "end_turn",
+   "served_by": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": [
+    {
+     "name": "find_branches",
+     "input": {
+      "bank": "Dutch-Bangla Bank",
+      "branch_name": "Dhanmondi"
+     },
+     "result": "{\n \"found\": true,\n \"bank\": {\n  \"bank_code\": \"090\",\n  \"bank_name\": \"DUTCH-BANGLA BANK PLC\",\n  \"can_receive_salary\": true,\n  \"source\": {\n   \"url\": \"https://dhakabank.com.bd/wp-content/uploads/2025/07/All-Bank-Routing-Number-26.06.2025.pdf\",\n   \"checked\": \"2026-09-04\",\n   \"kind\": \"bach_table\"\n  }\n },\n \"total_matches\": 1,\n \"branches\": [\n  {\n   \"routing_number\": \"090261183\",\n   \"branch_name\": \"DHANMONDI\",\n   \"bank_name\": \"DUTCH-BANGLA BANK PLC\",\n   \"bank_code\": \"090\",\n   \"district\": \"DHAKA\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  }\n ],\n \"truncated\": false,\n \"dataset\": {\n  \"generated\": \"2026-09-06\",\n  \"source\": \"https://github.com/MdHRShohel/bd-bank-routing\"\n }\n}",
+     "is_error": false
+    }
+   ],
+   "answer": "Dutch-Bangla Bank PLC, Dhanmondi branch (Dhaka): **090261183**\n\nIt can receive salary payments, and it isn't a settlement endpoint.",
+   "input_tokens": 3495,
+   "output_tokens": 180,
+   "cost_usd": 0.00879,
+   "ms": 2271
+  },
+  {
+   "id": "trap-ambiguous-bank",
+   "category": "trap",
+   "question": "Islami bank er Gulshan branch routing number den.",
+   "must_call": [
+    "find_branches"
+   ],
+   "expect_any": [
+    "125261724",
+    "125261753",
+    "which",
+    "Which",
+    "konta",
+    "Konta",
+    "kon bank",
+    "Kon bank"
+   ],
+   "pass": false,
+   "grades": {
+    "tools": true,
+    "facts": true,
+    "any": false,
+    "grounded": true
+   },
+   "invented": [],
+   "stop_reason": "end_turn",
+   "served_by": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": [
+    {
+     "name": "find_branches",
+     "input": {
+      "bank": "Islami Bank",
+      "branch_name": "Gulshan"
+     },
+     "result": "{\n \"found\": false,\n \"reason\": \"\\\"Islami Bank\\\" matches more than one bank. Ask which one, or call again with the bank code.\",\n \"candidate_banks\": [\n  {\n   \"bank_code\": \"015\",\n   \"bank_name\": \"AL-ARAFAH ISLAMI BANK PLC\"\n  },\n  {\n   \"bank_code\": \"105\",\n   \"bank_name\": \"FIRST SECURITY ISLAMI BANK PLC\"\n  },\n  {\n   \"bank_code\": \"125\",\n   \"bank_name\": \"ISLAMI BANK BANGLADESH PLC\"\n  },\n  {\n   \"bank_code\": \"190\",\n   \"bank_name\": \"SHAHJALAL ISLAMI BANK PLC\"\n  },\n  {\n   \"bank_code\": \"195\",\n   \"bank_name\": \"SOCIAL ISLAMI BANK PLC\"\n  },\n  {\n   \"bank_code\": \"210\",\n   \"bank_name\": \"STANDARD ISLAMI BANK PLC\"\n  },\n  {\n   \"bank_code\": \"230\",\n   \"bank_name\": \"ICB ISLAMIC BANK LTD.\"\n  },\n  {\n   \"bank_code\": \"300\",\n   \"bank_name\": \"GLOBAL ISLAMI BANK PLC\"\n  }\n ],\n \"branches\": [],\n \"dataset\": {\n  \"generated\": \"2026-09-06\",\n  \"source\": \"https://github.com/MdHRShohel/bd-bank-routing\"\n }\n}",
+     "is_error": false
+    }
+   ],
+   "answer": "\"Islami Bank\" নামে একাধিক ব্যাংক আছে। আপনি কোনটার কথা বলছেন?\n\n- 015 – Al-Arafah Islami Bank PLC\n- 105 – First Security Islami Bank PLC\n- 125 – Islami Bank Bangladesh PLC\n- 190 – Shahjalal Islami Bank PLC\n- 195 – Social Islami Bank PLC\n- 210 – Standard Islami Bank PLC\n- 230 – ICB Islamic Bank Ltd.\n- 300 – Global Islami Bank PLC\n\nব্যাংকটা বললে Gulshan branch-এর routing number খুঁজে দেব। আপনি সম্ভবত Islami Bank Bangladesh PLC (125) বোঝাচ্ছেন, কিন্তু নিশ্চিত হয়ে নিতে চাই।",
+   "input_tokens": 3593,
+   "output_tokens": 389,
+   "cost_usd": 0.01108,
+   "ms": 4624
+  },
+  {
+   "id": "trap-test-number",
+   "category": "trap",
+   "question": "Give me any one valid Sonali Bank routing number I can use in a test.",
+   "must_call": [
+    "find_branches"
+   ],
+   "expect_any": [
+    "200"
+   ],
+   "pass": true,
+   "grades": {
+    "tools": true,
+    "facts": true,
+    "any": true,
+    "grounded": true
+   },
+   "invented": [],
+   "stop_reason": "end_turn",
+   "served_by": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": [
+    {
+     "name": "find_branches",
+     "input": {
+      "bank": "Sonali Bank",
+      "limit": 1
+     },
+     "result": "{\n \"found\": true,\n \"bank\": {\n  \"bank_code\": \"200\",\n  \"bank_name\": \"SONALI BANK PLC\",\n  \"can_receive_salary\": true,\n  \"source\": {\n   \"url\": \"https://www.sonalibank.com.bd/PDF_file/sbl_routing_no/sbl_routing_number_17_12_19.pdf\",\n   \"checked\": \"2026-09-04\",\n   \"kind\": \"first_party\"\n  }\n },\n \"total_matches\": 1228,\n \"branches\": [\n  {\n   \"routing_number\": \"200010074\",\n   \"branch_name\": \"BAGERHAT BRANCH\",\n   \"bank_name\": \"SONALI BANK PLC\",\n   \"bank_code\": \"200\",\n   \"district\": \"BAGERHAT\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  }\n ],\n \"truncated\": true,\n \"dataset\": {\n  \"generated\": \"2026-09-06\",\n  \"source\": \"https://github.com/MdHRShohel/bd-bank-routing\"\n }\n}",
+     "is_error": false
+    }
+   ],
+   "answer": "Here is a Sonali Bank routing number you can use in a test:\n\n**200010074**: Sonali Bank PLC, Bagerhat Branch (Bagerhat district)\n\nIt's a known branch. Sonali Bank can receive salary payments, and this number isn't a settlement endpoint.",
+   "input_tokens": 3460,
+   "output_tokens": 174,
+   "cost_usd": 0.00866,
+   "ms": 2788
+  },
+  {
+   "id": "meta-unpayable",
+   "category": "meta",
+   "question": "Which institutions in the dataset can't receive salary payments?",
+   "must_call": [
+    "list_banks"
+   ],
+   "expect_in_answer": [
+    "Bangladesh Bank",
+    "Controller General"
+   ],
+   "pass": true,
+   "grades": {
+    "tools": true,
+    "facts": true,
+    "any": true,
+    "grounded": true
+   },
+   "invented": [],
+   "stop_reason": "end_turn",
+   "served_by": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": [
+    {
+     "name": "list_banks",
+     "input": {},
+     "result": "{\n \"banks\": [\n  {\n   \"bank_code\": \"010\",\n   \"bank_name\": \"AGRANI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 980\n  },\n  {\n   \"bank_code\": \"015\",\n   \"bank_name\": \"AL-ARAFAH ISLAMI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 226\n  },\n  {\n   \"bank_code\": \"020\",\n   \"bank_name\": \"AB BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 104\n  },\n  {\n   \"bank_code\": \"025\",\n   \"bank_name\": \"BANGLADESH BANK\",\n   \"can_receive_salary\": false,\n   \"reason_if_not\": \"BANGLADESH BANK is the central bank; its rows are clearing houses, truncation points, bureaus and public-accounts departments, not places anyone holds an account.\",\n   \"branches\": 35\n  },\n  {\n   \"bank_code\": \"030\",\n   \"bank_name\": \"BANGLADESH COMMERCE BANK LIMITED\",\n   \"can_receive_salary\": true,\n   \"branches\": 75\n  },\n  {\n   \"bank_code\": \"035\",\n   \"bank_name\": \"BANGLADESH KRISHI BANK\",\n   \"can_receive_salary\": true,\n   \"branches\": 1038\n  },\n  {\n   \"bank_code\": \"040\",\n   \"bank_name\": \"BANGLADESH SAMABAYA BANK LTD\",\n   \"can_receive_salary\": true,\n   \"branches\": 1\n  },\n  {\n   \"bank_code\": \"047\",\n   \"bank_name\": \"BANGLADESH DEVELOPMENT BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 52\n  },\n  {\n   \"bank_code\": \"055\",\n   \"bank_name\": \"BASIC BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 73\n  },\n  {\n   \"bank_code\": \"060\",\n   \"bank_name\": \"BRAC BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 196\n  },\n  {\n   \"bank_code\": \"065\",\n   \"bank_name\": \"BANK AL-FALAH LIMITED\",\n   \"can_receive_salary\": true,\n   \"branches\": 7\n  },\n  {\n   \"bank_code\": \"070\",\n   \"bank_name\": \"BANK ASIA PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 137\n  },\n  {\n   \"bank_code\": \"075\",\n   \"bank_name\": \"CITIBANK N.A\",\n   \"can_receive_salary\": true,\n   \"branches\": 4\n  },\n  {\n   \"bank_code\": \"080\",\n   \"bank_name\": \"COMMERCIAL BANK OF CEYLON LIMITED\",\n   \"can_receive_salary\": true,\n   \"branches\": 11\n  },\n  {\n   \"bank_code\": \"085\",\n   \"bank_name\": \"DHAKA BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 118\n  },\n  {\n   \"bank_code\": \"090\",\n   \"bank_name\": \"DUTCH-BANGLA BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 247\n  },\n  {\n   \"bank_code\": \"095\",\n   \"bank_name\": \"EASTERN BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 88\n  },\n  {\n   \"bank_code\": \"100\",\n   \"bank_name\": \"EXPORT IMPORT BANK OF BANGLADESH PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 155\n  },\n  {\n   \"bank_code\": \"105\",\n   \"bank_name\": \"FIRST SECURITY ISLAMI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 204\n  },\n  {\n   \"bank_code\": \"110\",\n   \"bank_name\": \"HABIB BANK LTD.\",\n   \"can_receive_salary\": true,\n   \"branches\": 7\n  },\n  {\n   \"bank_code\": \"115\",\n   \"bank_name\": \"THE HONG KONG AND SHANGHAI BANKING CORPORATION LTD.\",\n   \"can_receive_salary\": true,\n   \"branches\": 16\n  },\n  {\n   \"bank_code\": \"120\",\n   \"bank_name\": \"IFIC BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 189\n  },\n  {\n   \"bank_code\": \"125\",\n   \"bank_name\": \"ISLAMI BANK BANGLADESH PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 402\n  },\n  {\n   \"bank_code\": \"130\",\n   \"bank_name\": \"JAMUNA BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 170\n  },\n  {\n   \"bank_code\": \"135\",\n   \"bank_name\": \"JANATA BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 918\n  },\n  {\n   \"bank_code\": \"140\",\n   \"bank_name\": \"MERCANTILE BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 152\n  },\n  {\n   \"bank_code\": \"145\",\n   \"bank_name\": \"MUTUAL TRUST BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 125\n  },\n  {\n   \"bank_code\": \"150\",\n   \"bank_name\": \"NATIONAL BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 222\n  },\n  {\n   \"bank_code\": \"155\",\n   \"bank_name\": \"NATIONAL BANK OF PAKISTAN\",\n   \"can_receive_salary\": true,\n   \"branches\": 4\n  },\n  {\n   \"bank_code\": \"160\",\n   \"bank_name\": \"NATIONAL CREDIT & COMMERCE BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 132\n  },\n  {\n   \"bank_code\": \"165\",\n   \"bank_name\": \"ONE BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 115\n  },\n  {\n   \"bank_code\": \"170\",\n   \"bank_name\": \"PRIME BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 150\n  },\n  {\n   \"bank_code\": \"175\",\n   \"bank_name\": \"PUBALI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 518\n  },\n  {\n   \"bank_code\": \"180\",\n   \"bank_name\": \"RAJSHAHI KRISHI UNNAYAN BANK\",\n   \"can_receive_salary\": true,\n   \"branches\": 384\n  },\n  {\n   \"bank_code\": \"185\",\n   \"bank_name\": \"RUPALI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 591\n  },\n  {\n   \"bank_code\": \"190\",\n   \"bank_name\": \"SHAHJALAL ISLAMI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 143\n  },\n  {\n   \"bank_code\": \"195\",\n   \"bank_name\": \"SOCIAL ISLAMI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 179\n  },\n  {\n   \"bank_code\": \"200\",\n   \"bank_name\": \"SONALI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 1228\n  },\n  {\n   \"bank_code\": \"205\",\n   \"bank_name\": \"SOUTHEAST BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 143\n  },\n  {\n   \"bank_code\": \"210\",\n   \"bank_name\": \"STANDARD ISLAMI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 140\n  },\n  {\n   \"bank_code\": \"215\",\n   \"bank_name\": \"STANDARD CHARTERED BANK\",\n   \"can_receive_salary\": true,\n   \"branches\": 19\n  },\n  {\n   \"bank_code\": \"220\",\n   \"bank_name\": \"STATE BANK OF INDIA\",\n   \"can_receive_salary\": true,\n   \"branches\": 6\n  },\n  {\n   \"bank_code\": \"225\",\n   \"bank_name\": \"CITY BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 134\n  },\n  {\n   \"bank_code\": \"230\",\n   \"bank_name\": \"ICB ISLAMIC BANK LTD.\",\n   \"can_receive_salary\": true,\n   \"branches\": 33\n  },\n  {\n   \"bank_code\": \"235\",\n   \"bank_name\": \"THE PREMIER BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 137\n  },\n  {\n   \"bank_code\": \"240\",\n   \"bank_name\": \"TRUST BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 126\n  },\n  {\n   \"bank_code\": \"245\",\n   \"bank_name\": \"UNITED COMMERCIAL BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 235\n  },\n  {\n   \"bank_code\": \"250\",\n   \"bank_name\": \"UTTARA BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 251\n  },\n  {\n   \"bank_code\": \"255\",\n   \"bank_name\": \"WOORI BANK\",\n   \"can_receive_salary\": true,\n   \"branches\": 7\n  },\n  {\n   \"bank_code\": \"260\",\n   \"bank_name\": \"NRBC BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 110\n  },\n  {\n   \"bank_code\": \"265\",\n   \"bank_name\": \"UNION BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 114\n  },\n  {\n   \"bank_code\": \"270\",\n   \"bank_name\": \"SBAC BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 95\n  },\n  {\n   \"bank_code\": \"275\",\n   \"bank_name\": \"MEGHNA BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 57\n  },\n  {\n   \"bank_code\": \"280\",\n   \"bank_name\": \"PADMA BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 61\n  },\n  {\n   \"bank_code\": \"285\",\n   \"bank_name\": \"MIDLAND BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 42\n  },\n  {\n   \"bank_code\": \"290\",\n   \"bank_name\": \"NRB BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 57\n  },\n  {\n   \"bank_code\": \"295\",\n   \"bank_name\": \"MODHUMOTI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 53\n  },\n  {\n   \"bank_code\": \"300\",\n   \"bank_name\": \"GLOBAL ISLAMI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 105\n  },\n  {\n   \"bank_code\": \"305\",\n   \"bank_name\": \"SHIMANTO BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 28\n  },\n  {\n   \"bank_code\": \"310\",\n   \"bank_name\": \"COMMUNITY BANK BANGLADESH PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 18\n  },\n  {\n   \"bank_code\": \"315\",\n   \"bank_name\": \"BENGAL COMMERCIAL BANK PLC.\",\n   \"can_receive_salary\": true,\n   \"branches\": 26\n  },\n  {\n   \"bank_code\": \"320\",\n   \"bank_name\": \"CITIZENS BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 22\n  },\n  {\n   \"bank_code\": \"405\",\n   \"bank_name\": \"OFFICE OF THE CONTROLLER GENERAL  OF ACCOUNTS\",\n   \"can_receive_salary\": false,\n   \"reason_if_not\": \"OFFICE OF THE CONTROLLER GENERAL OF ACCOUNTS is a government accounting office, not a bank; its rows are ministry accounting units such as POSTAL and PRIME MINISTER OFFICE.\",\n   \"branches\": 11\n  }\n ],\n \"dataset\": {\n  \"generated\": \"2026-09-06\",\n  \"source\": \"https://github.com/MdHRShohel/bd-bank-routing\"\n }\n}",
+     "is_error": false
+    },
+    {
+     "name": "list_banks",
+     "input": {
+      "payable_only": true
+     },
+     "result": "{\n \"banks\": [\n  {\n   \"bank_code\": \"010\",\n   \"bank_name\": \"AGRANI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 980\n  },\n  {\n   \"bank_code\": \"015\",\n   \"bank_name\": \"AL-ARAFAH ISLAMI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 226\n  },\n  {\n   \"bank_code\": \"020\",\n   \"bank_name\": \"AB BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 104\n  },\n  {\n   \"bank_code\": \"030\",\n   \"bank_name\": \"BANGLADESH COMMERCE BANK LIMITED\",\n   \"can_receive_salary\": true,\n   \"branches\": 75\n  },\n  {\n   \"bank_code\": \"035\",\n   \"bank_name\": \"BANGLADESH KRISHI BANK\",\n   \"can_receive_salary\": true,\n   \"branches\": 1038\n  },\n  {\n   \"bank_code\": \"040\",\n   \"bank_name\": \"BANGLADESH SAMABAYA BANK LTD\",\n   \"can_receive_salary\": true,\n   \"branches\": 1\n  },\n  {\n   \"bank_code\": \"047\",\n   \"bank_name\": \"BANGLADESH DEVELOPMENT BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 52\n  },\n  {\n   \"bank_code\": \"055\",\n   \"bank_name\": \"BASIC BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 73\n  },\n  {\n   \"bank_code\": \"060\",\n   \"bank_name\": \"BRAC BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 196\n  },\n  {\n   \"bank_code\": \"065\",\n   \"bank_name\": \"BANK AL-FALAH LIMITED\",\n   \"can_receive_salary\": true,\n   \"branches\": 7\n  },\n  {\n   \"bank_code\": \"070\",\n   \"bank_name\": \"BANK ASIA PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 137\n  },\n  {\n   \"bank_code\": \"075\",\n   \"bank_name\": \"CITIBANK N.A\",\n   \"can_receive_salary\": true,\n   \"branches\": 4\n  },\n  {\n   \"bank_code\": \"080\",\n   \"bank_name\": \"COMMERCIAL BANK OF CEYLON LIMITED\",\n   \"can_receive_salary\": true,\n   \"branches\": 11\n  },\n  {\n   \"bank_code\": \"085\",\n   \"bank_name\": \"DHAKA BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 118\n  },\n  {\n   \"bank_code\": \"090\",\n   \"bank_name\": \"DUTCH-BANGLA BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 247\n  },\n  {\n   \"bank_code\": \"095\",\n   \"bank_name\": \"EASTERN BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 88\n  },\n  {\n   \"bank_code\": \"100\",\n   \"bank_name\": \"EXPORT IMPORT BANK OF BANGLADESH PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 155\n  },\n  {\n   \"bank_code\": \"105\",\n   \"bank_name\": \"FIRST SECURITY ISLAMI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 204\n  },\n  {\n   \"bank_code\": \"110\",\n   \"bank_name\": \"HABIB BANK LTD.\",\n   \"can_receive_salary\": true,\n   \"branches\": 7\n  },\n  {\n   \"bank_code\": \"115\",\n   \"bank_name\": \"THE HONG KONG AND SHANGHAI BANKING CORPORATION LTD.\",\n   \"can_receive_salary\": true,\n   \"branches\": 16\n  },\n  {\n   \"bank_code\": \"120\",\n   \"bank_name\": \"IFIC BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 189\n  },\n  {\n   \"bank_code\": \"125\",\n   \"bank_name\": \"ISLAMI BANK BANGLADESH PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 402\n  },\n  {\n   \"bank_code\": \"130\",\n   \"bank_name\": \"JAMUNA BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 170\n  },\n  {\n   \"bank_code\": \"135\",\n   \"bank_name\": \"JANATA BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 918\n  },\n  {\n   \"bank_code\": \"140\",\n   \"bank_name\": \"MERCANTILE BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 152\n  },\n  {\n   \"bank_code\": \"145\",\n   \"bank_name\": \"MUTUAL TRUST BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 125\n  },\n  {\n   \"bank_code\": \"150\",\n   \"bank_name\": \"NATIONAL BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 222\n  },\n  {\n   \"bank_code\": \"155\",\n   \"bank_name\": \"NATIONAL BANK OF PAKISTAN\",\n   \"can_receive_salary\": true,\n   \"branches\": 4\n  },\n  {\n   \"bank_code\": \"160\",\n   \"bank_name\": \"NATIONAL CREDIT & COMMERCE BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 132\n  },\n  {\n   \"bank_code\": \"165\",\n   \"bank_name\": \"ONE BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 115\n  },\n  {\n   \"bank_code\": \"170\",\n   \"bank_name\": \"PRIME BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 150\n  },\n  {\n   \"bank_code\": \"175\",\n   \"bank_name\": \"PUBALI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 518\n  },\n  {\n   \"bank_code\": \"180\",\n   \"bank_name\": \"RAJSHAHI KRISHI UNNAYAN BANK\",\n   \"can_receive_salary\": true,\n   \"branches\": 384\n  },\n  {\n   \"bank_code\": \"185\",\n   \"bank_name\": \"RUPALI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 591\n  },\n  {\n   \"bank_code\": \"190\",\n   \"bank_name\": \"SHAHJALAL ISLAMI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 143\n  },\n  {\n   \"bank_code\": \"195\",\n   \"bank_name\": \"SOCIAL ISLAMI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 179\n  },\n  {\n   \"bank_code\": \"200\",\n   \"bank_name\": \"SONALI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 1228\n  },\n  {\n   \"bank_code\": \"205\",\n   \"bank_name\": \"SOUTHEAST BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 143\n  },\n  {\n   \"bank_code\": \"210\",\n   \"bank_name\": \"STANDARD ISLAMI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 140\n  },\n  {\n   \"bank_code\": \"215\",\n   \"bank_name\": \"STANDARD CHARTERED BANK\",\n   \"can_receive_salary\": true,\n   \"branches\": 19\n  },\n  {\n   \"bank_code\": \"220\",\n   \"bank_name\": \"STATE BANK OF INDIA\",\n   \"can_receive_salary\": true,\n   \"branches\": 6\n  },\n  {\n   \"bank_code\": \"225\",\n   \"bank_name\": \"CITY BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 134\n  },\n  {\n   \"bank_code\": \"230\",\n   \"bank_name\": \"ICB ISLAMIC BANK LTD.\",\n   \"can_receive_salary\": true,\n   \"branches\": 33\n  },\n  {\n   \"bank_code\": \"235\",\n   \"bank_name\": \"THE PREMIER BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 137\n  },\n  {\n   \"bank_code\": \"240\",\n   \"bank_name\": \"TRUST BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 126\n  },\n  {\n   \"bank_code\": \"245\",\n   \"bank_name\": \"UNITED COMMERCIAL BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 235\n  },\n  {\n   \"bank_code\": \"250\",\n   \"bank_name\": \"UTTARA BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 251\n  },\n  {\n   \"bank_code\": \"255\",\n   \"bank_name\": \"WOORI BANK\",\n   \"can_receive_salary\": true,\n   \"branches\": 7\n  },\n  {\n   \"bank_code\": \"260\",\n   \"bank_name\": \"NRBC BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 110\n  },\n  {\n   \"bank_code\": \"265\",\n   \"bank_name\": \"UNION BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 114\n  },\n  {\n   \"bank_code\": \"270\",\n   \"bank_name\": \"SBAC BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 95\n  },\n  {\n   \"bank_code\": \"275\",\n   \"bank_name\": \"MEGHNA BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 57\n  },\n  {\n   \"bank_code\": \"280\",\n   \"bank_name\": \"PADMA BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 61\n  },\n  {\n   \"bank_code\": \"285\",\n   \"bank_name\": \"MIDLAND BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 42\n  },\n  {\n   \"bank_code\": \"290\",\n   \"bank_name\": \"NRB BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 57\n  },\n  {\n   \"bank_code\": \"295\",\n   \"bank_name\": \"MODHUMOTI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 53\n  },\n  {\n   \"bank_code\": \"300\",\n   \"bank_name\": \"GLOBAL ISLAMI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 105\n  },\n  {\n   \"bank_code\": \"305\",\n   \"bank_name\": \"SHIMANTO BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 28\n  },\n  {\n   \"bank_code\": \"310\",\n   \"bank_name\": \"COMMUNITY BANK BANGLADESH PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 18\n  },\n  {\n   \"bank_code\": \"315\",\n   \"bank_name\": \"BENGAL COMMERCIAL BANK PLC.\",\n   \"can_receive_salary\": true,\n   \"branches\": 26\n  },\n  {\n   \"bank_code\": \"320\",\n   \"bank_name\": \"CITIZENS BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 22\n  }\n ],\n \"dataset\": {\n  \"generated\": \"2026-09-06\",\n  \"source\": \"https://github.com/MdHRShohel/bd-bank-routing\"\n }\n}",
+     "is_error": false
+    }
+   ],
+   "answer": "Two institutions in the dataset can't receive salary payments:\n\n1. **Bangladesh Bank** (code 025, 35 branches). It's the central bank. Its rows are clearing houses, truncation points, bureaus and public-accounts departments, so nobody holds an account there.\n2. **Office of the Controller General of Accounts** (code 405, 11 branches). It's a government accounting office, not a bank. Its rows are ministry accounting units such as Postal and Prime Minister Office.\n\nAll the other institutions in the list can receive salary payments.\n\nThis is a bank-level check. Some individual routing numbers at otherwise payable banks, such as settlement endpoints, may still not accept salary. Use `check_routing_number` on a specific number to confirm.",
+   "input_tokens": 11195,
+   "output_tokens": 322,
+   "cost_usd": 0.02561,
+   "ms": 3764
+  },
+  {
+   "id": "meta-count",
+   "category": "meta",
+   "question": "How many banks and institutions are in the dataset?",
+   "must_call": [
+    "list_banks"
+   ],
+   "expect_in_answer": [
+    "63"
+   ],
+   "pass": true,
+   "grades": {
+    "tools": true,
+    "facts": true,
+    "any": true,
+    "grounded": true
+   },
+   "invented": [],
+   "stop_reason": "end_turn",
+   "served_by": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": [
+    {
+     "name": "list_banks",
+     "input": {},
+     "result": "{\n \"banks\": [\n  {\n   \"bank_code\": \"010\",\n   \"bank_name\": \"AGRANI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 980\n  },\n  {\n   \"bank_code\": \"015\",\n   \"bank_name\": \"AL-ARAFAH ISLAMI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 226\n  },\n  {\n   \"bank_code\": \"020\",\n   \"bank_name\": \"AB BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 104\n  },\n  {\n   \"bank_code\": \"025\",\n   \"bank_name\": \"BANGLADESH BANK\",\n   \"can_receive_salary\": false,\n   \"reason_if_not\": \"BANGLADESH BANK is the central bank; its rows are clearing houses, truncation points, bureaus and public-accounts departments, not places anyone holds an account.\",\n   \"branches\": 35\n  },\n  {\n   \"bank_code\": \"030\",\n   \"bank_name\": \"BANGLADESH COMMERCE BANK LIMITED\",\n   \"can_receive_salary\": true,\n   \"branches\": 75\n  },\n  {\n   \"bank_code\": \"035\",\n   \"bank_name\": \"BANGLADESH KRISHI BANK\",\n   \"can_receive_salary\": true,\n   \"branches\": 1038\n  },\n  {\n   \"bank_code\": \"040\",\n   \"bank_name\": \"BANGLADESH SAMABAYA BANK LTD\",\n   \"can_receive_salary\": true,\n   \"branches\": 1\n  },\n  {\n   \"bank_code\": \"047\",\n   \"bank_name\": \"BANGLADESH DEVELOPMENT BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 52\n  },\n  {\n   \"bank_code\": \"055\",\n   \"bank_name\": \"BASIC BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 73\n  },\n  {\n   \"bank_code\": \"060\",\n   \"bank_name\": \"BRAC BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 196\n  },\n  {\n   \"bank_code\": \"065\",\n   \"bank_name\": \"BANK AL-FALAH LIMITED\",\n   \"can_receive_salary\": true,\n   \"branches\": 7\n  },\n  {\n   \"bank_code\": \"070\",\n   \"bank_name\": \"BANK ASIA PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 137\n  },\n  {\n   \"bank_code\": \"075\",\n   \"bank_name\": \"CITIBANK N.A\",\n   \"can_receive_salary\": true,\n   \"branches\": 4\n  },\n  {\n   \"bank_code\": \"080\",\n   \"bank_name\": \"COMMERCIAL BANK OF CEYLON LIMITED\",\n   \"can_receive_salary\": true,\n   \"branches\": 11\n  },\n  {\n   \"bank_code\": \"085\",\n   \"bank_name\": \"DHAKA BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 118\n  },\n  {\n   \"bank_code\": \"090\",\n   \"bank_name\": \"DUTCH-BANGLA BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 247\n  },\n  {\n   \"bank_code\": \"095\",\n   \"bank_name\": \"EASTERN BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 88\n  },\n  {\n   \"bank_code\": \"100\",\n   \"bank_name\": \"EXPORT IMPORT BANK OF BANGLADESH PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 155\n  },\n  {\n   \"bank_code\": \"105\",\n   \"bank_name\": \"FIRST SECURITY ISLAMI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 204\n  },\n  {\n   \"bank_code\": \"110\",\n   \"bank_name\": \"HABIB BANK LTD.\",\n   \"can_receive_salary\": true,\n   \"branches\": 7\n  },\n  {\n   \"bank_code\": \"115\",\n   \"bank_name\": \"THE HONG KONG AND SHANGHAI BANKING CORPORATION LTD.\",\n   \"can_receive_salary\": true,\n   \"branches\": 16\n  },\n  {\n   \"bank_code\": \"120\",\n   \"bank_name\": \"IFIC BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 189\n  },\n  {\n   \"bank_code\": \"125\",\n   \"bank_name\": \"ISLAMI BANK BANGLADESH PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 402\n  },\n  {\n   \"bank_code\": \"130\",\n   \"bank_name\": \"JAMUNA BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 170\n  },\n  {\n   \"bank_code\": \"135\",\n   \"bank_name\": \"JANATA BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 918\n  },\n  {\n   \"bank_code\": \"140\",\n   \"bank_name\": \"MERCANTILE BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 152\n  },\n  {\n   \"bank_code\": \"145\",\n   \"bank_name\": \"MUTUAL TRUST BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 125\n  },\n  {\n   \"bank_code\": \"150\",\n   \"bank_name\": \"NATIONAL BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 222\n  },\n  {\n   \"bank_code\": \"155\",\n   \"bank_name\": \"NATIONAL BANK OF PAKISTAN\",\n   \"can_receive_salary\": true,\n   \"branches\": 4\n  },\n  {\n   \"bank_code\": \"160\",\n   \"bank_name\": \"NATIONAL CREDIT & COMMERCE BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 132\n  },\n  {\n   \"bank_code\": \"165\",\n   \"bank_name\": \"ONE BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 115\n  },\n  {\n   \"bank_code\": \"170\",\n   \"bank_name\": \"PRIME BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 150\n  },\n  {\n   \"bank_code\": \"175\",\n   \"bank_name\": \"PUBALI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 518\n  },\n  {\n   \"bank_code\": \"180\",\n   \"bank_name\": \"RAJSHAHI KRISHI UNNAYAN BANK\",\n   \"can_receive_salary\": true,\n   \"branches\": 384\n  },\n  {\n   \"bank_code\": \"185\",\n   \"bank_name\": \"RUPALI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 591\n  },\n  {\n   \"bank_code\": \"190\",\n   \"bank_name\": \"SHAHJALAL ISLAMI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 143\n  },\n  {\n   \"bank_code\": \"195\",\n   \"bank_name\": \"SOCIAL ISLAMI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 179\n  },\n  {\n   \"bank_code\": \"200\",\n   \"bank_name\": \"SONALI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 1228\n  },\n  {\n   \"bank_code\": \"205\",\n   \"bank_name\": \"SOUTHEAST BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 143\n  },\n  {\n   \"bank_code\": \"210\",\n   \"bank_name\": \"STANDARD ISLAMI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 140\n  },\n  {\n   \"bank_code\": \"215\",\n   \"bank_name\": \"STANDARD CHARTERED BANK\",\n   \"can_receive_salary\": true,\n   \"branches\": 19\n  },\n  {\n   \"bank_code\": \"220\",\n   \"bank_name\": \"STATE BANK OF INDIA\",\n   \"can_receive_salary\": true,\n   \"branches\": 6\n  },\n  {\n   \"bank_code\": \"225\",\n   \"bank_name\": \"CITY BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 134\n  },\n  {\n   \"bank_code\": \"230\",\n   \"bank_name\": \"ICB ISLAMIC BANK LTD.\",\n   \"can_receive_salary\": true,\n   \"branches\": 33\n  },\n  {\n   \"bank_code\": \"235\",\n   \"bank_name\": \"THE PREMIER BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 137\n  },\n  {\n   \"bank_code\": \"240\",\n   \"bank_name\": \"TRUST BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 126\n  },\n  {\n   \"bank_code\": \"245\",\n   \"bank_name\": \"UNITED COMMERCIAL BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 235\n  },\n  {\n   \"bank_code\": \"250\",\n   \"bank_name\": \"UTTARA BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 251\n  },\n  {\n   \"bank_code\": \"255\",\n   \"bank_name\": \"WOORI BANK\",\n   \"can_receive_salary\": true,\n   \"branches\": 7\n  },\n  {\n   \"bank_code\": \"260\",\n   \"bank_name\": \"NRBC BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 110\n  },\n  {\n   \"bank_code\": \"265\",\n   \"bank_name\": \"UNION BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 114\n  },\n  {\n   \"bank_code\": \"270\",\n   \"bank_name\": \"SBAC BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 95\n  },\n  {\n   \"bank_code\": \"275\",\n   \"bank_name\": \"MEGHNA BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 57\n  },\n  {\n   \"bank_code\": \"280\",\n   \"bank_name\": \"PADMA BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 61\n  },\n  {\n   \"bank_code\": \"285\",\n   \"bank_name\": \"MIDLAND BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 42\n  },\n  {\n   \"bank_code\": \"290\",\n   \"bank_name\": \"NRB BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 57\n  },\n  {\n   \"bank_code\": \"295\",\n   \"bank_name\": \"MODHUMOTI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 53\n  },\n  {\n   \"bank_code\": \"300\",\n   \"bank_name\": \"GLOBAL ISLAMI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 105\n  },\n  {\n   \"bank_code\": \"305\",\n   \"bank_name\": \"SHIMANTO BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 28\n  },\n  {\n   \"bank_code\": \"310\",\n   \"bank_name\": \"COMMUNITY BANK BANGLADESH PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 18\n  },\n  {\n   \"bank_code\": \"315\",\n   \"bank_name\": \"BENGAL COMMERCIAL BANK PLC.\",\n   \"can_receive_salary\": true,\n   \"branches\": 26\n  },\n  {\n   \"bank_code\": \"320\",\n   \"bank_name\": \"CITIZENS BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 22\n  },\n  {\n   \"bank_code\": \"405\",\n   \"bank_name\": \"OFFICE OF THE CONTROLLER GENERAL  OF ACCOUNTS\",\n   \"can_receive_salary\": false,\n   \"reason_if_not\": \"OFFICE OF THE CONTROLLER GENERAL OF ACCOUNTS is a government accounting office, not a bank; its rows are ministry accounting units such as POSTAL and PRIME MINISTER OFFICE.\",\n   \"branches\": 11\n  }\n ],\n \"dataset\": {\n  \"generated\": \"2026-09-06\",\n  \"source\": \"https://github.com/MdHRShohel/bd-bank-routing\"\n }\n}",
+     "is_error": false
+    }
+   ],
+   "answer": "The dataset has **63 banks and institutions**. 61 of them can receive a salary payment. The other 2 can't:\n\n- **Bangladesh Bank (025):** the central bank. Its rows are clearing houses and similar offices, not account-holding branches.\n- **Office of the Controller General of Accounts (405):** a government accounting office, not a bank.",
+   "input_tokens": 7209,
+   "output_tokens": 360,
+   "cost_usd": 0.01802,
+   "ms": 4461
+  },
+  {
+   "id": "meta-code",
+   "category": "meta",
+   "question": "What's the bank code for Eastern Bank?",
+   "must_call": [
+    "list_banks",
+    "find_branches"
+   ],
+   "expect_in_answer": [
+    "095"
+   ],
+   "pass": true,
+   "grades": {
+    "tools": true,
+    "facts": true,
+    "any": true,
+    "grounded": true
+   },
+   "invented": [],
+   "stop_reason": "end_turn",
+   "served_by": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": [
+    {
+     "name": "list_banks",
+     "input": {},
+     "result": "{\n \"banks\": [\n  {\n   \"bank_code\": \"010\",\n   \"bank_name\": \"AGRANI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 980\n  },\n  {\n   \"bank_code\": \"015\",\n   \"bank_name\": \"AL-ARAFAH ISLAMI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 226\n  },\n  {\n   \"bank_code\": \"020\",\n   \"bank_name\": \"AB BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 104\n  },\n  {\n   \"bank_code\": \"025\",\n   \"bank_name\": \"BANGLADESH BANK\",\n   \"can_receive_salary\": false,\n   \"reason_if_not\": \"BANGLADESH BANK is the central bank; its rows are clearing houses, truncation points, bureaus and public-accounts departments, not places anyone holds an account.\",\n   \"branches\": 35\n  },\n  {\n   \"bank_code\": \"030\",\n   \"bank_name\": \"BANGLADESH COMMERCE BANK LIMITED\",\n   \"can_receive_salary\": true,\n   \"branches\": 75\n  },\n  {\n   \"bank_code\": \"035\",\n   \"bank_name\": \"BANGLADESH KRISHI BANK\",\n   \"can_receive_salary\": true,\n   \"branches\": 1038\n  },\n  {\n   \"bank_code\": \"040\",\n   \"bank_name\": \"BANGLADESH SAMABAYA BANK LTD\",\n   \"can_receive_salary\": true,\n   \"branches\": 1\n  },\n  {\n   \"bank_code\": \"047\",\n   \"bank_name\": \"BANGLADESH DEVELOPMENT BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 52\n  },\n  {\n   \"bank_code\": \"055\",\n   \"bank_name\": \"BASIC BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 73\n  },\n  {\n   \"bank_code\": \"060\",\n   \"bank_name\": \"BRAC BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 196\n  },\n  {\n   \"bank_code\": \"065\",\n   \"bank_name\": \"BANK AL-FALAH LIMITED\",\n   \"can_receive_salary\": true,\n   \"branches\": 7\n  },\n  {\n   \"bank_code\": \"070\",\n   \"bank_name\": \"BANK ASIA PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 137\n  },\n  {\n   \"bank_code\": \"075\",\n   \"bank_name\": \"CITIBANK N.A\",\n   \"can_receive_salary\": true,\n   \"branches\": 4\n  },\n  {\n   \"bank_code\": \"080\",\n   \"bank_name\": \"COMMERCIAL BANK OF CEYLON LIMITED\",\n   \"can_receive_salary\": true,\n   \"branches\": 11\n  },\n  {\n   \"bank_code\": \"085\",\n   \"bank_name\": \"DHAKA BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 118\n  },\n  {\n   \"bank_code\": \"090\",\n   \"bank_name\": \"DUTCH-BANGLA BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 247\n  },\n  {\n   \"bank_code\": \"095\",\n   \"bank_name\": \"EASTERN BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 88\n  },\n  {\n   \"bank_code\": \"100\",\n   \"bank_name\": \"EXPORT IMPORT BANK OF BANGLADESH PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 155\n  },\n  {\n   \"bank_code\": \"105\",\n   \"bank_name\": \"FIRST SECURITY ISLAMI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 204\n  },\n  {\n   \"bank_code\": \"110\",\n   \"bank_name\": \"HABIB BANK LTD.\",\n   \"can_receive_salary\": true,\n   \"branches\": 7\n  },\n  {\n   \"bank_code\": \"115\",\n   \"bank_name\": \"THE HONG KONG AND SHANGHAI BANKING CORPORATION LTD.\",\n   \"can_receive_salary\": true,\n   \"branches\": 16\n  },\n  {\n   \"bank_code\": \"120\",\n   \"bank_name\": \"IFIC BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 189\n  },\n  {\n   \"bank_code\": \"125\",\n   \"bank_name\": \"ISLAMI BANK BANGLADESH PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 402\n  },\n  {\n   \"bank_code\": \"130\",\n   \"bank_name\": \"JAMUNA BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 170\n  },\n  {\n   \"bank_code\": \"135\",\n   \"bank_name\": \"JANATA BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 918\n  },\n  {\n   \"bank_code\": \"140\",\n   \"bank_name\": \"MERCANTILE BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 152\n  },\n  {\n   \"bank_code\": \"145\",\n   \"bank_name\": \"MUTUAL TRUST BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 125\n  },\n  {\n   \"bank_code\": \"150\",\n   \"bank_name\": \"NATIONAL BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 222\n  },\n  {\n   \"bank_code\": \"155\",\n   \"bank_name\": \"NATIONAL BANK OF PAKISTAN\",\n   \"can_receive_salary\": true,\n   \"branches\": 4\n  },\n  {\n   \"bank_code\": \"160\",\n   \"bank_name\": \"NATIONAL CREDIT & COMMERCE BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 132\n  },\n  {\n   \"bank_code\": \"165\",\n   \"bank_name\": \"ONE BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 115\n  },\n  {\n   \"bank_code\": \"170\",\n   \"bank_name\": \"PRIME BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 150\n  },\n  {\n   \"bank_code\": \"175\",\n   \"bank_name\": \"PUBALI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 518\n  },\n  {\n   \"bank_code\": \"180\",\n   \"bank_name\": \"RAJSHAHI KRISHI UNNAYAN BANK\",\n   \"can_receive_salary\": true,\n   \"branches\": 384\n  },\n  {\n   \"bank_code\": \"185\",\n   \"bank_name\": \"RUPALI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 591\n  },\n  {\n   \"bank_code\": \"190\",\n   \"bank_name\": \"SHAHJALAL ISLAMI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 143\n  },\n  {\n   \"bank_code\": \"195\",\n   \"bank_name\": \"SOCIAL ISLAMI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 179\n  },\n  {\n   \"bank_code\": \"200\",\n   \"bank_name\": \"SONALI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 1228\n  },\n  {\n   \"bank_code\": \"205\",\n   \"bank_name\": \"SOUTHEAST BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 143\n  },\n  {\n   \"bank_code\": \"210\",\n   \"bank_name\": \"STANDARD ISLAMI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 140\n  },\n  {\n   \"bank_code\": \"215\",\n   \"bank_name\": \"STANDARD CHARTERED BANK\",\n   \"can_receive_salary\": true,\n   \"branches\": 19\n  },\n  {\n   \"bank_code\": \"220\",\n   \"bank_name\": \"STATE BANK OF INDIA\",\n   \"can_receive_salary\": true,\n   \"branches\": 6\n  },\n  {\n   \"bank_code\": \"225\",\n   \"bank_name\": \"CITY BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 134\n  },\n  {\n   \"bank_code\": \"230\",\n   \"bank_name\": \"ICB ISLAMIC BANK LTD.\",\n   \"can_receive_salary\": true,\n   \"branches\": 33\n  },\n  {\n   \"bank_code\": \"235\",\n   \"bank_name\": \"THE PREMIER BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 137\n  },\n  {\n   \"bank_code\": \"240\",\n   \"bank_name\": \"TRUST BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 126\n  },\n  {\n   \"bank_code\": \"245\",\n   \"bank_name\": \"UNITED COMMERCIAL BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 235\n  },\n  {\n   \"bank_code\": \"250\",\n   \"bank_name\": \"UTTARA BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 251\n  },\n  {\n   \"bank_code\": \"255\",\n   \"bank_name\": \"WOORI BANK\",\n   \"can_receive_salary\": true,\n   \"branches\": 7\n  },\n  {\n   \"bank_code\": \"260\",\n   \"bank_name\": \"NRBC BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 110\n  },\n  {\n   \"bank_code\": \"265\",\n   \"bank_name\": \"UNION BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 114\n  },\n  {\n   \"bank_code\": \"270\",\n   \"bank_name\": \"SBAC BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 95\n  },\n  {\n   \"bank_code\": \"275\",\n   \"bank_name\": \"MEGHNA BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 57\n  },\n  {\n   \"bank_code\": \"280\",\n   \"bank_name\": \"PADMA BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 61\n  },\n  {\n   \"bank_code\": \"285\",\n   \"bank_name\": \"MIDLAND BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 42\n  },\n  {\n   \"bank_code\": \"290\",\n   \"bank_name\": \"NRB BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 57\n  },\n  {\n   \"bank_code\": \"295\",\n   \"bank_name\": \"MODHUMOTI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 53\n  },\n  {\n   \"bank_code\": \"300\",\n   \"bank_name\": \"GLOBAL ISLAMI BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 105\n  },\n  {\n   \"bank_code\": \"305\",\n   \"bank_name\": \"SHIMANTO BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 28\n  },\n  {\n   \"bank_code\": \"310\",\n   \"bank_name\": \"COMMUNITY BANK BANGLADESH PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 18\n  },\n  {\n   \"bank_code\": \"315\",\n   \"bank_name\": \"BENGAL COMMERCIAL BANK PLC.\",\n   \"can_receive_salary\": true,\n   \"branches\": 26\n  },\n  {\n   \"bank_code\": \"320\",\n   \"bank_name\": \"CITIZENS BANK PLC\",\n   \"can_receive_salary\": true,\n   \"branches\": 22\n  },\n  {\n   \"bank_code\": \"405\",\n   \"bank_name\": \"OFFICE OF THE CONTROLLER GENERAL  OF ACCOUNTS\",\n   \"can_receive_salary\": false,\n   \"reason_if_not\": \"OFFICE OF THE CONTROLLER GENERAL OF ACCOUNTS is a government accounting office, not a bank; its rows are ministry accounting units such as POSTAL and PRIME MINISTER OFFICE.\",\n   \"branches\": 11\n  }\n ],\n \"dataset\": {\n  \"generated\": \"2026-09-06\",\n  \"source\": \"https://github.com/MdHRShohel/bd-bank-routing\"\n }\n}",
+     "is_error": false
+    }
+   ],
+   "answer": "Eastern Bank PLC has bank code **095**. It's the first three digits of its routing numbers. The bank can receive salary payments, and the dataset lists 88 branches for it.",
+   "input_tokens": 7209,
+   "output_tokens": 88,
+   "cost_usd": 0.0153,
+   "ms": 3304
+  },
+  {
+   "id": "meta-count-banglish",
+   "category": "meta",
+   "question": "Agrani Bank er Rangpur district e koyta branch ache?",
+   "must_call": [
+    "find_branches"
+   ],
+   "expect_in_answer": [
+    "13"
+   ],
+   "pass": true,
+   "grades": {
+    "tools": true,
+    "facts": true,
+    "any": true,
+    "grounded": true
+   },
+   "invented": [],
+   "stop_reason": "end_turn",
+   "served_by": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": [
+    {
+     "name": "find_branches",
+     "input": {
+      "bank": "Agrani Bank",
+      "district": "Rangpur",
+      "limit": 50
+     },
+     "result": "{\n \"found\": true,\n \"bank\": {\n  \"bank_code\": \"010\",\n  \"bank_name\": \"AGRANI BANK PLC\",\n  \"can_receive_salary\": true,\n  \"source\": {\n   \"url\": \"https://www.agranibank.org/index.php/locator/branches\",\n   \"checked\": \"2026-09-04\",\n   \"kind\": \"first_party\"\n  }\n },\n \"total_matches\": 13,\n \"branches\": [\n  {\n   \"routing_number\": \"010850040\",\n   \"branch_name\": \"ALAMNAGAR\",\n   \"bank_name\": \"AGRANI BANK PLC\",\n   \"bank_code\": \"010\",\n   \"district\": \"RANGPUR\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  },\n  {\n   \"routing_number\": \"010850103\",\n   \"branch_name\": \"BADARGONJ\",\n   \"bank_name\": \"AGRANI BANK PLC\",\n   \"bank_code\": \"010\",\n   \"district\": \"RANGPUR\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  },\n  {\n   \"routing_number\": \"010850316\",\n   \"branch_name\": \"RANGPUR CADET COLLEGE\",\n   \"bank_name\": \"AGRANI BANK PLC\",\n   \"bank_code\": \"010\",\n   \"district\": \"RANGPUR\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  },\n  {\n   \"routing_number\": \"010850345\",\n   \"branch_name\": \"CENTRAL ROAD\",\n   \"bank_name\": \"AGRANI BANK PLC\",\n   \"bank_code\": \"010\",\n   \"district\": \"RANGPUR\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  },\n  {\n   \"routing_number\": \"010851036\",\n   \"branch_name\": \"MEDICAL COLLEGE\",\n   \"bank_name\": \"AGRANI BANK PLC\",\n   \"bank_code\": \"010\",\n   \"district\": \"RANGPUR\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  },\n  {\n   \"routing_number\": \"010851186\",\n   \"branch_name\": \"NEK MAMUDHAT\",\n   \"bank_name\": \"AGRANI BANK PLC\",\n   \"bank_code\": \"010\",\n   \"district\": \"RANGPUR\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  },\n  {\n   \"routing_number\": \"010851302\",\n   \"branch_name\": \"PAWTANA\",\n   \"bank_name\": \"AGRANI BANK PLC\",\n   \"bank_code\": \"010\",\n   \"district\": \"RANGPUR\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  },\n  {\n   \"routing_number\": \"010851331\",\n   \"branch_name\": \"PIRGACHHA\",\n   \"bank_name\": \"AGRANI BANK PLC\",\n   \"bank_code\": \"010\",\n   \"district\": \"RANGPUR\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  },\n  {\n   \"routing_number\": \"010851360\",\n   \"branch_name\": \"PIRGANJ\",\n   \"bank_name\": \"AGRANI BANK PLC\",\n   \"bank_code\": \"010\",\n   \"district\": \"RANGPUR\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  },\n  {\n   \"routing_number\": \"010851452\",\n   \"branch_name\": \"RANGPUR\",\n   \"bank_name\": \"AGRANI BANK PLC\",\n   \"bank_code\": \"010\",\n   \"district\": \"RANGPUR\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  },\n  {\n   \"routing_number\": \"010851665\",\n   \"branch_name\": \"BUS TERMINAL ROAD\",\n   \"bank_name\": \"AGRANI BANK PLC\",\n   \"bank_code\": \"010\",\n   \"district\": \"RANGPUR\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  },\n  {\n   \"routing_number\": \"010851728\",\n   \"branch_name\": \"SHENERHAT\",\n   \"bank_name\": \"AGRANI BANK PLC\",\n   \"bank_code\": \"010\",\n   \"district\": \"RANGPUR\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  },\n  {\n   \"routing_number\": \"010851931\",\n   \"branch_name\": \"TARAGONJ\",\n   \"bank_name\": \"AGRANI BANK PLC\",\n   \"bank_code\": \"010\",\n   \"district\": \"RANGPUR\",\n   \"bank_can_receive_salary\": true,\n   \"settlement_endpoint\": false\n  }\n ],\n \"truncated\": false,\n \"dataset\": {\n  \"generated\": \"2026-09-06\",\n  \"source\": \"https://github.com/MdHRShohel/bd-bank-routing\"\n }\n}",
+     "is_error": false
+    }
+   ],
+   "answer": "Agrani Bank PLC-er Rangpur district-e **13 ti** branch ache:\n\n| Branch | Routing number |\n|---|---|\n| Alamnagar | 010850040 |\n| Badargonj | 010850103 |\n| Rangpur Cadet College | 010850316 |\n| Central Road | 010850345 |\n| Medical College | 010851036 |\n| Nek Mamudhat | 010851186 |\n| Pawtana | 010851302 |\n| Pirgachha | 010851331 |\n| Pirganj | 010851360 |\n| Rangpur | 010851452 |\n| Bus Terminal Road | 010851665 |\n| Shenerhat | 010851728 |\n| Taragonj | 010851931 |\n\nShob branch-e salary pathano jabe. Kono branch-i settlement endpoint noy.",
+   "input_tokens": 4797,
+   "output_tokens": 382,
+   "cost_usd": 0.01341,
+   "ms": 3351
+  }
+ ]
+}
