@@ -17,23 +17,25 @@ All four are read-only.
 
 ## Use it
 
-Build it once, then point your MCP client at it.
-
-```bash
-git clone https://github.com/MdHRShohel/bd-bank-routing-mcp && cd bd-bank-routing-mcp
-npm ci && npm run build
-```
+No install step: `npx` fetches it from GitHub and builds it on first run (Node 20+).
 
 Claude Code:
 
 ```bash
-claude mcp add bd-bank-routing -- node /path/to/bd-bank-routing-mcp/dist/server.js
+claude mcp add bd-bank-routing -- npx -y github:MdHRShohel/bd-bank-routing-mcp
 ```
 
 Claude Desktop (`claude_desktop_config.json`):
 
 ```json
-{ "mcpServers": { "bd-bank-routing": { "command": "node", "args": ["/path/to/bd-bank-routing-mcp/dist/server.js"] } } }
+{ "mcpServers": { "bd-bank-routing": { "command": "npx", "args": ["-y", "github:MdHRShohel/bd-bank-routing-mcp"] } } }
+```
+
+To work on it:
+
+```bash
+git clone https://github.com/MdHRShohel/bd-bank-routing-mcp && cd bd-bank-routing-mcp
+npm ci && npm test
 ```
 
 ## Evals
