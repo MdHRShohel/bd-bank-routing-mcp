@@ -17,7 +17,8 @@
     "start": "node dist/server.js",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.evals.json --noEmit",
-    "eval": "npm run build && tsx evals/run.ts"
+    "eval": "npm run build && tsx evals/run.ts",
+    "prepublishOnly": "npm run build && npm test"
   },
   "keywords": [
     "mcp",
@@ -33,6 +34,14 @@
     "url": "https://shohel.bro.bd"
   },
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MdHRShohel/bd-bank-routing-mcp.git"
+  },
+  "homepage": "https://shohel.bro.bd/projects/bd-bank-routing-mcp",
+  "bugs": {
+    "url": "https://github.com/MdHRShohel/bd-bank-routing-mcp/issues"
+  },
   "engines": {
     "node": ">=20"
   },
