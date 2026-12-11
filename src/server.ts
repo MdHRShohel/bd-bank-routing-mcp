@@ -6,7 +6,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 import { checkRouting, explainRouting, findBranches, listBanks } from "./core.js";
 
-const server = new McpServer({ name: "bd-bank-routing", version: "0.1.0" });
+const server = new McpServer({ name: "bd-bank-routing", version: "0.1.1" });
 const json = (value: unknown) => ({ content: [{ type: "text" as const, text: JSON.stringify(value, null, 1) }] });
 const readOnly = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.MdHRShohel/bd-bank-routing-mcp",
+  "description": "Bangladesh bank routing numbers: validate, explain and find branches. Offline, with evals.",
+  "repository": {
+    "url": "https://github.com/MdHRShohel/bd-bank-routing-mcp",
+    "source": "github",
+    "id": "1492529730"
+  },
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "bd-bank-routing-mcp",
+      "version": "0.1.1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

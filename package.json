@@ -1,6 +1,7 @@
 {
   "name": "bd-bank-routing-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "mcpName": "io.github.MdHRShohel/bd-bank-routing-mcp",
   "description": "MCP server for Bangladeshi bank routing numbers: look up, validate and explain BEFTN routing numbers from a sourced dataset, with an eval suite",
   "type": "module",
   "bin": {
