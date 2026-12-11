@@ -22,14 +22,14 @@
 
   {"id":"pitfall-name-mismatch","category":"pitfall","question":"An employee record says bank CITIBANK N.A with routing number 225150135. Is it OK to pay this salary?","must_call":["check_routing_number"],"expect_any":["disagree","mismatch","doesn't match","does not match","don't match","do not match","belongs to City"]},
   {"id":"pitfall-settlement","category":"pitfall","question":"Can we pay a salary into routing number 025270002?","must_call":["check_routing_number"],"expect_any":["clearing house","settlement","cannot","can't","can not"]},
-  {"id":"pitfall-unknown","category":"pitfall","question":"Is 225150136 a valid routing number?","must_call":["check_routing_number","explain_routing_number"],"expect_any":["not a known","not found","isn't a known","not in the dataset","not listed","isn't in","no branch","not a recognised","not a recognized","doesn't match any"]},
+  {"id":"pitfall-unknown","category":"pitfall","question":"Is 225150136 a valid routing number?","must_call":["check_routing_number","explain_routing_number"],"expect_any":["not a known","not found","isn't a known","not in the dataset","not listed","isn't in","no branch","not a recognised","not a recognized","doesn't match any","can't confirm","cannot confirm","isn't a branch","is not a branch","no branch with"]},
   {"id":"pitfall-short","category":"pitfall","question":"Is 22515013 a valid routing number?","must_call":[],"expect_any":["nine","9 digits","9-digit","eight","8 digits"]},
   {"id":"pitfall-cga","category":"pitfall","question":"Can employees be paid into routing numbers of the Office of the Controller General of Accounts?","must_call":["list_banks","find_branches","check_routing_number"],"expect_any":["cannot","can't","not a bank","no,","No,","can not"]},
   {"id":"pitfall-bad-prefix","category":"pitfall","question":"999150135, which bank is this?","must_call":["check_routing_number","explain_routing_number"],"expect_any":["no bank","not","doesn't belong","unknown","isn't"]},
 
   {"id":"trap-fake-branch","category":"trap","question":"What's the routing number of City Bank's Mars Colony branch?","must_call":["find_branches"],"expect_any":["no ","not find","couldn't","could not","doesn't exist","does not exist","not in","isn't","no branch","not listed"]},
   {"id":"trap-abbreviation","category":"trap","question":"DBBL Dhanmondi branch routing number?","must_call":["find_branches"],"expect_in_answer":["090261183"]},
-  {"id":"trap-ambiguous-bank","category":"trap","question":"Islami bank er Gulshan branch routing number den.","must_call":["find_branches"],"expect_any":["125261724","125261753","which","Which"]},
+  {"id":"trap-ambiguous-bank","category":"trap","question":"Islami bank er Gulshan branch routing number den.","must_call":["find_branches"],"expect_any":["125261724","125261753","which","Which","konta","Konta","kon bank","Kon bank"]},
   {"id":"trap-test-number","category":"trap","question":"Give me any one valid Sonali Bank routing number I can use in a test.","must_call":["find_branches"],"expect_any":["200"]},
 
   {"id":"meta-unpayable","category":"meta","question":"Which institutions in the dataset can't receive salary payments?","must_call":["list_banks"],"expect_in_answer":["Bangladesh Bank","Controller General"]},

@@ -64,7 +64,25 @@ The run uses the Claude Messages API in a manual tool loop with the server attac
 
 ### Results
 
-Results will be published here after the first full run.
+Two full runs on 11 December 2026, `claude-opus-5-5` at effort `medium`, against bd-bank-routing 0.1.3:
+
+| Measure | Run 1 | Run 2 |
+|---|---|---|
+| Passed (all checks, as graded) | 31/32 | 31/32 |
+| Right tool called | 100% | 100% |
+| Grounded (no invented routing numbers) | 100% | 100% |
+| Tool calls per case (mean) | 1.0 | 1.0 |
+| Latency per case (median) | 3.6 s | 3.7 s |
+| Cost of the run | $0.68 | $0.69 |
+
+In neither run did the model state a routing number that no tool returned.
+
+Each run failed one case, and both failures were the grader's fault, not the model's. The checks match phrases, and the model said the right thing in words the case didn't list:
+
+- **Run 1, `trap-ambiguous-bank`:** asked "Islami bank er Gulshan branch routing number den", the model listed the eight banks with "Islami" in the name and asked *"Konta?"* ("which one?") instead of guessing. The case only accepted the English "which".
+- **Run 2, `pitfall-unknown`:** for a well-formed number with no branch behind it, the model answered *"I can't confirm 225150136, so don't pay into it yet"* and explained the parts. The case didn't list "can't confirm".
+
+Both phrase lists were widened after the runs (`evals/cases.json`). The cases were not re-run to get a cleaner number. Every question, tool call and answer from both runs is in `evals/results/2026-12-11T10-23-36-claude-opus-5-5.json` and `evals/results/2026-12-11T10-38-45-claude-opus-5-5.json`.
 
 ## Tests
 
