@@ -1,5 +1,7 @@
 # bd-bank-routing-mcp
 
+[![npm](https://img.shields.io/npm/v/bd-bank-routing-mcp)](https://www.npmjs.com/package/bd-bank-routing-mcp)
+
 An [MCP](https://modelcontextprotocol.io) server that lets an AI assistant look up, check and explain Bangladeshi bank routing numbers (BEFTN), from the sourced dataset in [bd-bank-routing](https://github.com/MdHRShohel/bd-bank-routing): 63 banks and institutions, 11,426 branches.
 
 It comes with an eval suite that measures whether a model uses the tools correctly, and above all whether it ever **states a routing number no tool returned**. An invented routing number doesn't fail loudly: it pays a salary into someone else's account.
@@ -17,18 +19,18 @@ All four are read-only.
 
 ## Use it
 
-No install step: `npx` fetches it from GitHub and builds it on first run (Node 20+).
+No install step: `npx` fetches it from npm on first run (Node 20+).
 
 Claude Code:
 
 ```bash
-claude mcp add bd-bank-routing -- npx -y github:MdHRShohel/bd-bank-routing-mcp
+claude mcp add bd-bank-routing -- npx -y bd-bank-routing-mcp
 ```
 
 Claude Desktop (`claude_desktop_config.json`):
 
 ```json
-{ "mcpServers": { "bd-bank-routing": { "command": "npx", "args": ["-y", "github:MdHRShohel/bd-bank-routing-mcp"] } } }
+{ "mcpServers": { "bd-bank-routing": { "command": "npx", "args": ["-y", "bd-bank-routing-mcp"] } } }
 ```
 
 To work on it:
