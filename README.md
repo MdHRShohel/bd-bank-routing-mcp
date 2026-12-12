@@ -7,6 +7,8 @@ An [MCP](https://modelcontextprotocol.io) server that lets an AI assistant look 
 
 It comes with an eval suite that measures whether a model uses the tools correctly, and above all whether it ever **states a routing number no tool returned**. An invented routing number doesn't fail loudly: it pays a salary into someone else's account.
 
+How it was built, and what the eval found: [case study by Md. Habibur Rahman Shohel](https://shohel.bro.bd/projects/bd-bank-routing-mcp).
+
 ## Tools
 
 All four are read-only.
